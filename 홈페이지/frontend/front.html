@@ -1,0 +1,1068 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring</title>
+
+  <!-- Leaflet (지도) -->
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+
+  <style>
+    :root{
+      /* 🌊 Coastal Blue Palette */
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --primary:#083D77;
+      --accent:#3DA5D9;
+      --soft:#E1F3FB;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 18px;
+      --danger:#C81E1E;
+      --safe:#0F766E;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap{
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 18px 18px 60px;
+    }
+
+    /* Top bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 10px 2px 20px;
+    }
+    .auth{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .btn-link{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      appearance:none;
+      font-family: inherit;
+    }
+    .btn-link.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .btn-link.danger{
+      border-color: #f3c7c7;
+      color: var(--danger);
+    }
+    .btn-link .icon{
+      width:16px;
+      height:16px;
+      display:inline-block;
+    }
+    .btn-link .icon svg{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      color: var(--primary);
+      user-select:none;
+      text-decoration:none;
+    }
+    .logo-mark{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+
+    /* Hero */
+    .hero{
+      background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .headline{ margin-bottom: 14px; }
+    .headline h1{
+      font-size: 28px;
+      margin:0 0 6px;
+      letter-spacing:-.3px;
+    }
+    .headline p{
+      margin:0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* Chips */
+    .chip-row-title{
+      margin-top: 16px;
+      margin-bottom: 8px;
+      font-weight:900;
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:10px 14px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:14px;
+      color: var(--primary);
+      display:flex;
+      gap:8px;
+      align-items:center;
+      transition: transform .06s ease;
+      user-select:none;
+    }
+    .chip:hover{transform: translateY(-1px)}
+    .chip[aria-pressed="true"]{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .chip .ico{
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    /* Search row */
+    .searchbar{
+      margin-top: 18px;
+      display:grid;
+      grid-template-columns: 1.1fr 1fr 1.6fr 1.8fr auto;
+      gap: 10px;
+    }
+    .field{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-height: 60px;
+    }
+    .label{
+      font-size: 12px;
+      color: var(--muted);
+      font-weight:900;
+    }
+    input, select{
+      border:0;
+      outline:none;
+      font-size: 15px;
+      font-weight:900;
+      background: transparent;
+      color: var(--text);
+      width:100%;
+    }
+
+    .hint{
+      color: var(--muted);
+      font-weight:800;
+      font-size: 12px;
+    }
+
+    .addr-row{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .mini{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 8px 12px;
+      cursor:pointer;
+      font-weight:900;
+      color: var(--primary);
+      white-space:nowrap;
+    }
+
+    .cta{
+      border:0;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color:#fff;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-weight:900;
+      cursor:pointer;
+      min-height: 60px;
+      box-shadow: var(--shadow);
+    }
+
+    .status{
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--muted);
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .status strong{color: var(--text)}
+    .pill{
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-weight:900;
+      color: var(--primary);
+    }
+
+    /* Time range UI */
+    .time-range{
+      display:grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 8px;
+      align-items:center;
+    }
+    .time-box{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background:#fff;
+    }
+    .time-box select{
+      width:auto;
+      font-size: 14px;
+      font-weight: 1000;
+    }
+    .sep{
+      font-weight:1000;
+      color: var(--muted);
+      text-align:center;
+    }
+
+    /* Modal (common) */
+    .modal-backdrop{
+      position:fixed;
+      inset:0;
+      background: rgba(8,61,119,.45);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 50;
+    }
+    .modal{
+      width:min(980px, 100%);
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modal-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 16px;
+      border-bottom:1px solid var(--line);
+      background: linear-gradient(180deg, #fff 0%, var(--soft) 100%);
+    }
+    .modal-title{ font-weight:1000; color: var(--primary); }
+    .modal-close{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+      font-weight:900;
+      color: var(--primary);
+    }
+    .modal-body{
+      padding: 14px 16px 16px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    /* Map */
+    #map{
+      height: 360px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      overflow:hidden;
+    }
+    .map-tools{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .map-tools .left{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .map-actions{
+      display:flex;
+      gap:10px;
+      justify-content:flex-end;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight:900;
+      color: var(--primary);
+    }
+    .btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+
+    /* Safe Angel Notice */
+    .notice{
+      width:min(720px, 100%);
+      background:#fff;
+      border:1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .notice-body{
+      padding: 16px;
+      display:grid;
+      gap:10px;
+    }
+    .notice-box{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      background: #fff;
+      padding: 12px;
+      color: var(--text);
+      font-weight:800;
+      line-height:1.6;
+    }
+    .warn{ color: var(--danger); font-weight:1000; }
+    .safe-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#DCFCE7;
+      color:var(--safe);
+      font-weight:1000;
+      border:1px solid #bbf7d0;
+      width:max-content;
+    }
+
+    @media (max-width: 980px){
+      .searchbar{grid-template-columns: 1fr 1fr}
+      .cta{grid-column:1/-1}
+    }
+    @media (max-width: 560px){
+      .searchbar{grid-template-columns: 1fr}
+      .addr-row{flex-wrap:wrap}
+      .time-range{grid-template-columns: 1fr; }
+      .sep{display:none}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="auth" id="authLoggedOut">
+        <a class="btn-link" href="signin.html">로그인</a>
+        <a class="btn-link primary" href="login.html">회원가입</a>
+      </div>
+      <div class="auth" id="authLoggedIn" style="display:none;">
+        <a class="btn-link" href="mypage.html" aria-label="마이페이지">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M4 20c0-4 4-6 8-6s8 2 8 6"></path>
+            </svg>
+          </span>
+          마이페이지
+        </a>
+        <button class="btn-link danger" id="logoutBtn" type="button">
+          <span class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+              <path d="M16 17l5-5-5-5"></path>
+              <path d="M21 12H9"></path>
+            </svg>
+          </span>
+          로그아웃
+        </button>
+      </div>
+
+      <a class="logo" href="front.html" aria-label="Tourring logo">
+        <div class="logo-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </a>
+      <div class='lang-slot' data-lang-slot></div>
+</header>
+
+    <main class="hero">
+      <div class="headline">
+        <h1>당신의 순간을, 가장 맞는 로컬과 함께.</h1>
+        <p>서비스를 고르고, 도시·날짜·시간을 정한 뒤 지도에서 정확한 장소를 선택하세요.</p>
+      </div>
+
+      <!-- 서비스 선택 -->
+      <div class="chip-row-title">서비스 선택</div>
+      <div class="chips" id="serviceChips" aria-label="서비스 선택">
+        <button class="chip" type="button" data-service="가이드" aria-pressed="true">
+          <span class="ico">🧑‍🏫</span> 가이드
+        </button>
+        <button class="chip" type="button" data-service="로컬 헬퍼" aria-pressed="false">
+          <span class="ico">🤝</span> 로컬 헬퍼
+        </button>
+      </div>
+
+      <!-- 테마 선택 -->
+      <div class="chip-row-title" id="themeTitle">테마 선택</div>
+      <div class="chips" id="themeChips" aria-label="테마 선택"></div>
+
+      <section class="searchbar" aria-label="검색">
+        <div class="field">
+          <div class="label">도시 선택</div>
+          <select id="city">
+            <option value="">도시를 선택하세요</option>
+            <option value="부산">부산</option>
+            <option value="서울">서울</option>
+            <option value="도쿄">도쿄</option>
+            <option value="오사카">오사카</option>
+            <option value="방콕">방콕</option>
+          </select>
+          <div class="hint">도시를 고르면 지도도 자동으로 이동해요.</div>
+        </div>
+
+        <div class="field">
+          <div class="label">날짜</div>
+          <input id="date" type="date" />
+        </div>
+
+        <div class="field">
+          <div class="label">시간 (10분 단위)</div>
+          <div class="time-range">
+            <div class="time-box" aria-label="시작 시간">
+              <select id="startPeriod" aria-label="시작 오전/오후"></select>
+              <select id="startHour" aria-label="시작 시"></select>
+              <select id="startMin" aria-label="시작 분"></select>
+            </div>
+
+            <div class="sep">~</div>
+
+            <div class="time-box" aria-label="종료 시간">
+              <select id="endPeriod" aria-label="종료 오전/오후"></select>
+              <select id="endHour" aria-label="종료 시"></select>
+              <select id="endMin" aria-label="종료 분"></select>
+            </div>
+          </div>
+          <div class="hint">예: 오전 9:00 ~ 오후 1:30</div>
+        </div>
+
+        <div class="field">
+          <div class="label">주소</div>
+          <div class="addr-row">
+            <input id="address" type="text" placeholder="정확한 주소 또는 장소명 (예: 해운대해수욕장)" />
+            <button class="mini" id="gpsBtn" type="button">GPS</button>
+            <button class="mini" id="mapBtn" type="button">지도 선택</button>
+          </div>
+        </div>
+
+        <button class="cta" id="searchBtn" type="button">검색</button>
+      </section>
+
+      <div class="status">
+        <span class="pill">선택 서비스: <strong id="selectedService">가이드</strong></span>
+        <span class="pill">선택 테마: <strong id="selectedTheme">없음</strong></span>
+        <span class="pill">지도 핀: <strong id="pinState">없음</strong></span>
+        <span class="pill">GPS: <strong id="gpsState">미사용</strong></span>
+      </div>
+    </main>
+  </div>
+
+  <!-- 지도 선택 모달 -->
+  <div class="modal-backdrop" id="mapModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="지도 선택">
+      <div class="modal-header">
+        <div class="modal-title">지도에서 장소 선택</div>
+        <button class="modal-close" id="closeMapModal" type="button">닫기</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="map-tools">
+          <div class="left">
+            <button class="btn" id="centerMyLoc" type="button">내 위치로 이동</button>
+            <button class="btn" id="clearPin" type="button">핀 초기화</button>
+          </div>
+          <div class="hint">지도에서 클릭하면 핀이 찍히고, 주소가 자동으로 채워져요.</div>
+        </div>
+
+        <div id="map" aria-label="지도"></div>
+
+        <div class="map-actions">
+          <button class="btn" id="cancelPin" type="button">취소</button>
+          <button class="btn primary" id="confirmPin" type="button">선택 완료</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 세이프 엔젤 안전 안내 팝업 -->
+  <div class="modal-backdrop" id="safeModal">
+    <div class="notice" role="dialog" aria-modal="true" aria-label="세이프 엔젤 안전 안내">
+      <div class="modal-header">
+        <div class="modal-title">세이프 엔젤 안전 안내</div>
+        <button class="modal-close" id="closeSafeModal" type="button">닫기</button>
+      </div>
+      <div class="notice-body">
+        <div class="safe-badge">👼 세이프 엔젤</div>
+
+        <div class="notice-box">
+          <div style="font-size:15px;font-weight:1000;margin-bottom:6px;">이런 도움을 드려요</div>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            <li>야간 이동 동행(안전 귀가 보조)</li>
+            <li>위급 상황 시 의사소통 도움(간단 통역/도움 요청)</li>
+            <li>낯선 지역에서 안전한 동선 안내</li>
+          </ul>
+        </div>
+
+        <div class="notice-box">
+          <div class="warn">🚫 금지/제한</div>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            <li>신체 접촉, 사적 만남, 성적 목적의 요청</li>
+            <li>불법 행위 동행/유도</li>
+            <li>위험 장소 유도</li>
+          </ul>
+        </div>
+
+        <div class="notice-box">
+          <div style="font-weight:1000;">✅ 추천 사용 팁</div>
+          <ul style="margin:8px 0 0; padding-left:18px;">
+            <li>만날 장소는 밝고 사람이 많은 곳으로 설정</li>
+            <li>긴급 연락처(112/119 등) 확인</li>
+            <li>요청 내용은 채팅에 기록</li>
+          </ul>
+        </div>
+
+        <div class="map-actions">
+          <button class="btn" id="safeOkBtn" type="button">확인</button>
+          <button class="btn primary" id="safeAgreeBtn" type="button">동의하고 계속</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================
+    // Auth UI (login persistence)
+    // =========================
+    const authLoggedOut = document.getElementById("authLoggedOut");
+    const authLoggedIn = document.getElementById("authLoggedIn");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const AUTH_KEYS = ["tourring_role", "tourring_role_label", "tourring_user", "tourring_login_at"];
+
+    function isLoggedIn(){
+      const role = localStorage.getItem("tourring_role");
+      const user = localStorage.getItem("tourring_user");
+      return !!role && !!user;
+    }
+
+    function renderAuth(){
+      if (!authLoggedOut || !authLoggedIn) return;
+      const loggedIn = isLoggedIn();
+      authLoggedOut.style.display = loggedIn ? "none" : "flex";
+      authLoggedIn.style.display = loggedIn ? "flex" : "none";
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        AUTH_KEYS.forEach((key) => localStorage.removeItem(key));
+        renderAuth();
+      });
+    }
+    renderAuth();
+
+    // =========================
+    // Percy: 상태 값
+    // =========================
+    let selectedService = "가이드";
+    let selectedTheme = "";
+    let gpsCoords = null;
+    let pinned = null;
+    let pendingPin = null;
+    let safeAngelAgreed = false;
+
+    const selectedServiceEl = document.getElementById("selectedService");
+    const selectedThemeEl = document.getElementById("selectedTheme");
+    const pinStateEl = document.getElementById("pinState");
+    const gpsStateEl = document.getElementById("gpsState");
+    const addressEl = document.getElementById("address");
+    const themeTitleEl = document.getElementById("themeTitle");
+    const themeChipsEl = document.getElementById("themeChips");
+
+    // =========================
+    // 시간 선택 옵션 생성 (오전/오후 + 1~12시 + 10분 단위)
+    // =========================
+    const startPeriodEl = document.getElementById("startPeriod");
+    const startHourEl = document.getElementById("startHour");
+    const startMinEl = document.getElementById("startMin");
+    const endPeriodEl = document.getElementById("endPeriod");
+    const endHourEl = document.getElementById("endHour");
+    const endMinEl = document.getElementById("endMin");
+
+    function fillSelect(el, items){
+      el.innerHTML = items.map(i => `<option value="${i.value}">${i.label}</option>`).join("");
+    }
+
+    // 오전/오후
+    const periods = [
+      { value:"오전", label:"오전" },
+      { value:"오후", label:"오후" },
+    ];
+    fillSelect(startPeriodEl, periods);
+    fillSelect(endPeriodEl, periods);
+
+    // 시(1~12)
+    const hours = Array.from({length:12}, (_,i) => {
+      const h = i+1;
+      return { value:String(h), label:`${h}시` };
+    });
+    fillSelect(startHourEl, hours);
+    fillSelect(endHourEl, hours);
+
+    // 분(00~50, 10분 단위)
+    const mins = Array.from({length:6}, (_,i) => {
+      const m = String(i*10).padStart(2,"0");
+      return { value:m, label:`${m}분` };
+    });
+    fillSelect(startMinEl, mins);
+    fillSelect(endMinEl, mins);
+
+    // 기본값 (오전 9:00 ~ 오전 10:00)
+    startPeriodEl.value = "오전";
+    startHourEl.value = "9";
+    startMinEl.value = "00";
+    endPeriodEl.value = "오전";
+    endHourEl.value = "10";
+    endMinEl.value = "00";
+
+    function to24h(period, hour12, minute){
+      let h = Number(hour12);
+      // 12시 처리: 오전 12시는 00시, 오후 12시는 12시
+      if (period === "오전") {
+        if (h === 12) h = 0;
+      } else {
+        if (h !== 12) h += 12;
+      }
+      const mm = Number(minute);
+      return h * 60 + mm; // 분 단위 총합
+    }
+
+    function formatKoreanTime(period, hour12, minute){
+      return `${period} ${hour12}:${minute}`;
+    }
+
+    function format24h(period, hour12, minute){
+      let h = Number(hour12);
+      if (period === "오전") { if (h === 12) h = 0; }
+      else { if (h !== 12) h += 12; }
+      const HH = String(h).padStart(2,"0");
+      return `${HH}:${minute}`;
+    }
+
+    // =========================
+    // 테마 렌더링
+    // =========================
+    const guideThemes = [
+      { key:"역사", ico:"🏛️" },
+      { key:"미술", ico:"🎨" },
+      { key:"액티비티", ico:"🏄‍♂️" },
+      { key:"뷰티", ico:"💄" },
+      { key:"자연", ico:"🌿" },
+    ];
+    const helperThemes = [
+      { key:"웨이팅", ico:"⏳" },
+      { key:"촬영", ico:"📸" },
+      { key:"쇼핑", ico:"🛍️" },
+      { key:"세이프 엔젤", ico:"👼" },
+      { key:"계획", ico:"🗺️" },
+    ];
+
+    function resetThemeSelection(){
+      selectedTheme = "";
+      selectedThemeEl.textContent = "없음";
+      [...document.querySelectorAll("#themeChips button[data-theme]")].forEach(b => b.setAttribute("aria-pressed","false"));
+    }
+
+    function renderThemes(){
+      const list = (selectedService === "가이드") ? guideThemes : helperThemes;
+      themeTitleEl.textContent = (selectedService === "가이드") ? "테마 선택" : "어떤 도움을 드릴까요?";
+
+      themeChipsEl.innerHTML = list.map(t => `
+        <button class="chip" type="button" data-theme="${t.key}" aria-pressed="false">
+          <span class="ico">${t.ico}</span> ${t.key}
+        </button>
+      `).join("");
+
+      resetThemeSelection();
+    }
+    renderThemes();
+
+    // =========================
+    // 칩 선택 (서비스)
+    // =========================
+    document.getElementById("serviceChips").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-service]");
+      if (!btn) return;
+
+      [...document.querySelectorAll("#serviceChips button[data-service]")].forEach(b => b.setAttribute("aria-pressed","false"));
+      btn.setAttribute("aria-pressed","true");
+
+      selectedService = btn.getAttribute("data-service");
+      selectedServiceEl.textContent = selectedService;
+
+      // 서비스 변경 시, 세이프 엔젤 동의 초기화(원하면 유지로 바꿀 수 있음)
+      safeAngelAgreed = false;
+      renderThemes();
+    });
+
+    // =========================
+    // 칩 선택 (테마) + 세이프 엔젤 팝업
+    // =========================
+    themeChipsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-theme]");
+      if (!btn) return;
+
+      [...themeChipsEl.querySelectorAll("button[data-theme]")].forEach(b => b.setAttribute("aria-pressed","false"));
+      btn.setAttribute("aria-pressed","true");
+
+      selectedTheme = btn.getAttribute("data-theme");
+      selectedThemeEl.textContent = selectedTheme;
+
+      if (selectedService === "로컬 헬퍼" && selectedTheme === "세이프 엔젤" && !safeAngelAgreed) {
+        openSafeModal();
+      }
+    });
+
+    // =========================
+    // 세이프 엔젤 모달
+    // =========================
+    const safeModal = document.getElementById("safeModal");
+    const closeSafeModal = document.getElementById("closeSafeModal");
+    const safeOkBtn = document.getElementById("safeOkBtn");
+    const safeAgreeBtn = document.getElementById("safeAgreeBtn");
+
+    function openSafeModal(){ safeModal.style.display = "flex"; }
+    function hideSafeModal(){ safeModal.style.display = "none"; }
+
+    closeSafeModal.addEventListener("click", hideSafeModal);
+    safeOkBtn.addEventListener("click", hideSafeModal);
+    safeAgreeBtn.addEventListener("click", () => {
+      safeAngelAgreed = true;
+      hideSafeModal();
+      alert("세이프 엔젤 안전 안내에 동의했어요. 계속 진행할 수 있어요.");
+    });
+    safeModal.addEventListener("click", (e) => { if (e.target === safeModal) hideSafeModal(); });
+
+    // =========================
+    // 도시 선택 → 지도 자동 이동
+    // =========================
+    const cityCenters = {
+      "부산": { lat: 35.1796, lng: 129.0756, zoom: 12 },
+      "서울": { lat: 37.5665, lng: 126.9780, zoom: 12 },
+      "도쿄": { lat: 35.6762, lng: 139.6503, zoom: 12 },
+      "오사카": { lat: 34.6937, lng: 135.5023, zoom: 12 },
+      "방콕": { lat: 13.7563, lng: 100.5018, zoom: 12 },
+    };
+
+    const citySelectEl = document.getElementById("city");
+    let lastCityCenter = cityCenters["부산"];
+
+    // =========================
+    // GPS + Reverse Geocode
+    // =========================
+    async function reverseGeocode(lat, lng){
+      const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lng)}`;
+      const res = await fetch(url, { headers: { "Accept":"application/json" } });
+      if (!res.ok) throw new Error("reverse geocoding failed");
+      const data = await res.json();
+      return data.display_name || `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+    }
+
+    function getCurrentPosition(){
+      return new Promise((resolve, reject) => {
+        if (!("geolocation" in navigator)) return reject(new Error("not_supported"));
+        navigator.geolocation.getCurrentPosition(resolve, reject, {
+          enableHighAccuracy: true,
+          timeout: 8000,
+          maximumAge: 0
+        });
+      });
+    }
+
+    document.getElementById("gpsBtn").addEventListener("click", async () => {
+      try{
+        gpsStateEl.textContent = "확인 중...";
+        const pos = await getCurrentPosition();
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        gpsCoords = { lat, lng };
+        gpsStateEl.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+
+        try{
+          const addr = await reverseGeocode(lat, lng);
+          if (!addressEl.value.trim()) addressEl.value = addr;
+        }catch{
+          if (!addressEl.value.trim()) addressEl.value = `내 위치 (${lat.toFixed(5)}, ${lng.toFixed(5)})`;
+        }
+      }catch(err){
+        gpsStateEl.textContent = "실패";
+        if (err && err.code === 1) {
+          alert("위치 권한이 거부되었어요. 브라우저 설정에서 위치 권한을 허용해 주세요.");
+        } else if (String(err.message) === "not_supported") {
+          alert("이 브라우저는 GPS(Geolocation)를 지원하지 않아요.");
+        } else {
+          alert("GPS 위치 확인에 실패했어요.");
+        }
+      }
+    });
+
+    // =========================
+    // 지도 모달 + Leaflet
+    // =========================
+    const mapModal = document.getElementById("mapModal");
+    const mapBtn = document.getElementById("mapBtn");
+    const closeMapModal = document.getElementById("closeMapModal");
+    const cancelPin = document.getElementById("cancelPin");
+    const confirmPin = document.getElementById("confirmPin");
+    const centerMyLoc = document.getElementById("centerMyLoc");
+    const clearPin = document.getElementById("clearPin");
+
+    let map = null;
+    let marker = null;
+
+    citySelectEl.addEventListener("change", () => {
+      const city = citySelectEl.value;
+      if (cityCenters[city]) {
+        lastCityCenter = cityCenters[city];
+        if (map) map.setView([lastCityCenter.lat, lastCityCenter.lng], lastCityCenter.zoom);
+      }
+    });
+
+    function openMapModal(){
+      mapModal.style.display = "flex";
+
+      if (!map) {
+        map = L.map("map", { zoomControl: true });
+
+        L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+          maxZoom: 19,
+          attribution: "&copy; OpenStreetMap contributors"
+        }).addTo(map);
+
+        map.setView([lastCityCenter.lat, lastCityCenter.lng], lastCityCenter.zoom);
+
+        map.on("click", (e) => setTempPin(e.latlng.lat, e.latlng.lng));
+      } else {
+        map.setView([lastCityCenter.lat, lastCityCenter.lng], lastCityCenter.zoom);
+      }
+
+      pendingPin = pinned ? { ...pinned } : null;
+
+      if (pendingPin) {
+        placeMarker(pendingPin.lat, pendingPin.lng);
+        map.setView([pendingPin.lat, pendingPin.lng], 15);
+      } else if (gpsCoords) {
+        map.setView([gpsCoords.lat, gpsCoords.lng], 15);
+      }
+
+      setTimeout(() => map.invalidateSize(), 60);
+    }
+
+    function hideMapModal(){ mapModal.style.display = "none"; }
+
+    mapBtn.addEventListener("click", openMapModal);
+    closeMapModal.addEventListener("click", hideMapModal);
+    cancelPin.addEventListener("click", hideMapModal);
+    mapModal.addEventListener("click", (e) => { if (e.target === mapModal) hideMapModal(); });
+
+    function placeMarker(lat, lng){
+      if (!marker) {
+        marker = L.marker([lat, lng], { draggable: true }).addTo(map);
+        marker.on("dragend", async () => {
+          const p = marker.getLatLng();
+          await setTempPin(p.lat, p.lng, true);
+        });
+      } else {
+        marker.setLatLng([lat, lng]);
+      }
+    }
+
+    async function setTempPin(lat, lng, fromDrag = false){
+      placeMarker(lat, lng);
+
+      let addr;
+      try{ addr = await reverseGeocode(lat, lng); }
+      catch{ addr = `${lat.toFixed(5)}, ${lng.toFixed(5)}`; }
+
+      pendingPin = { lat, lng, address: addr };
+      if (!fromDrag) map.panTo([lat, lng]);
+      marker.bindTooltip(addr, { permanent:false, direction:"top" }).openTooltip();
+    }
+
+    centerMyLoc.addEventListener("click", async () => {
+      try{
+        const pos = await getCurrentPosition();
+        const lat = pos.coords.latitude;
+        const lng = pos.coords.longitude;
+        gpsCoords = { lat, lng };
+        gpsStateEl.textContent = `${lat.toFixed(5)}, ${lng.toFixed(5)}`;
+        map.setView([lat, lng], 15);
+        await setTempPin(lat, lng);
+      }catch{
+        alert("내 위치로 이동하려면 위치 권한이 필요해요.");
+      }
+    });
+
+    clearPin.addEventListener("click", () => {
+      pendingPin = null;
+      if (marker) { map.removeLayer(marker); marker = null; }
+    });
+
+    confirmPin.addEventListener("click", () => {
+      if (!pendingPin) {
+        alert("지도에서 위치를 클릭해서 핀을 찍어주세요.");
+        return;
+      }
+      pinned = { ...pendingPin };
+      addressEl.value = pinned.address;
+      pinStateEl.textContent = "선택됨";
+      hideMapModal();
+    });
+
+    // =========================
+    // 검색 버튼 → search.html로 이동 (세션 저장)
+    // =========================
+    document.getElementById("searchBtn").addEventListener("click", () => {
+      const city = document.getElementById("city").value || null;
+      const date = document.getElementById("date").value || null;
+      const address = addressEl.value.trim() || null;
+
+      // 선택된 시간 읽기
+      const sp = startPeriodEl.value;
+      const sh = startHourEl.value;
+      const sm = startMinEl.value;
+      const ep = endPeriodEl.value;
+      const eh = endHourEl.value;
+      const em = endMinEl.value;
+
+      const startTotal = to24h(sp, sh, sm);
+      const endTotal = to24h(ep, eh, em);
+
+      if (endTotal <= startTotal) {
+        alert("종료 시간은 시작 시간보다 늦어야 해요.");
+        return;
+      }
+
+      const timeRangeKOR = `${formatKoreanTime(sp, sh, sm)} ~ ${formatKoreanTime(ep, eh, em)}`;
+      const timeStart24 = format24h(sp, sh, sm);
+      const timeEnd24 = format24h(ep, eh, em);
+
+      const payload = {
+        service: selectedService,
+        theme: selectedTheme || null,
+        city,
+        date,
+        timeRange: timeRangeKOR,   // 표시용(오전/오후 포함)
+        timeStart24,               // 로직/서버용(24시간)
+        timeEnd24,
+        address,
+        gps: gpsCoords,
+        pinned,
+        safeAngelAgreed
+      };
+
+      sessionStorage.setItem("tourring_search", JSON.stringify(payload));
+      window.location.href = "search.html";
+    });
+
+    // 기본 날짜 = 오늘
+    (function setDefaultDate(){
+      const today = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      document.getElementById("date").value =
+        `${today.getFullYear()}-${pad(today.getMonth()+1)}-${pad(today.getDate())}`;
+    })();
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+

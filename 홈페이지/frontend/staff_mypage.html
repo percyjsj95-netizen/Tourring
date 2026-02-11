@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 스태프 마이페이지</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+    :root{
+      --bg:#f3f7ff;
+      --bg-2:#e8f2ff;
+      --card:#ffffff;
+      --ink:#102a43;
+      --muted:#5b718a;
+      --line:#d7e6f5;
+      --primary:#0b3c5d;
+      --accent:#21b3a6;
+      --accent-2:#4ea3ff;
+      --shadow: 0 22px 45px rgba(16, 42, 67, 0.12);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 460px at 5% -10%, rgba(78,163,255,.25), transparent 60%),
+        radial-gradient(860px 520px at 110% 10%, rgba(33,179,166,.22), transparent 58%),
+        linear-gradient(180deg, #f7fbff 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+    }
+    .orb{
+      position:fixed;
+      border-radius:999px;
+      opacity:.55;
+      z-index:0;
+      pointer-events:none;
+    }
+    .orb.one{
+      width: 360px; height: 360px;
+      background: radial-gradient(circle at 30% 30%, rgba(78,163,255,.5), rgba(78,163,255,.12));
+      top:-140px; left:-120px;
+    }
+    .orb.two{
+      width: 420px; height: 420px;
+      background: radial-gradient(circle at 70% 30%, rgba(33,179,166,.45), rgba(33,179,166,.12));
+      bottom:-160px; right:-140px;
+    }
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+      position:relative;
+      z-index:1;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 6px 0 22px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color: var(--primary);
+      font-weight:800;
+      letter-spacing:-.3px;
+    }
+    .brand-mark{
+      width:40px;height:40px;border-radius:14px;
+      color:#fff;display:grid;place-items:center;
+      font-weight:800;
+      box-shadow: var(--shadow);
+      background: none;
+    }
+    .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .nav a{
+      text-decoration:none;
+      color: var(--primary);
+      font-weight:700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      background: rgba(255,255,255,.6);
+    }
+    .nav a:hover{border-color: var(--line)}
+    .user{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .user-info{
+      display:grid;
+      gap:4px;
+      text-align:right;
+    }
+    .user-name{font-weight:800; font-size:14px;}
+    .user-role{color: var(--muted); font-weight:700; font-size:12px;}
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--primary), var(--accent-2));
+      color:#fff;
+      border-color: transparent;
+      box-shadow: var(--shadow);
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.65);
+    }
+
+    .main-grid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:start;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: fadeUp .5s ease both;
+      animation-delay: calc(var(--i, 1) * .05s);
+    }
+    .profile-card{
+      display:grid;
+      grid-template-columns: 170px 1fr;
+      gap:16px;
+      align-items:center;
+    }
+    .avatar{
+      width:170px;
+      height:170px;
+      border-radius: 22px;
+      border:1px solid var(--line);
+      background:#f1f7ff;
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      font-size:36px;
+      color: var(--primary);
+    }
+    .profile-meta{
+      display:grid;
+      gap:10px;
+    }
+    .profile-meta h1{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.4px;
+    }
+    .profile-meta p{
+      margin:0;
+      color: var(--muted);
+      font-weight:600;
+      line-height:1.6;
+    }
+    .info-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    .info-item{
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      background:#fff;
+    }
+    .info-item span{
+      font-size:11px;
+      color: var(--muted);
+      font-weight:700;
+    }
+    .info-item strong{
+      display:block;
+      margin-top:4px;
+      font-size:14px;
+      font-weight:800;
+    }
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{margin:0;font-size:18px;letter-spacing:-.2px}
+    .section-title span{color:var(--muted);font-weight:600;font-size:12px}
+    .stat-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #f7fbff;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .stat-link{
+      text-decoration:none;
+      color: inherit;
+      display:block;
+    }
+    .stat-link:hover{
+      border-color: var(--accent-2);
+      box-shadow: 0 16px 28px rgba(16, 42, 67, 0.16);
+      transform: translateY(-2px);
+    }
+    .stat-link:focus-visible{
+      outline: 2px solid var(--accent-2);
+      outline-offset: 2px;
+    }
+    .stat-title{font-size:12px;color:var(--muted);font-weight:700}
+    .stat-value{font-size:20px;font-weight:800;margin-top:6px}
+    .stat-sub{font-size:11px;color:var(--muted);margin-top:4px;font-weight:600}
+    .list{
+      display:grid;
+      gap:10px;
+    }
+    .list-item{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:#fff;
+      font-size:12px;
+      font-weight:600;
+    }
+    .list-item strong{font-size:13px;color:var(--ink)}
+    .chip{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius:999px;
+      padding:4px 10px;
+      font-size:11px;
+      font-weight:700;
+      color: var(--primary);
+      white-space:nowrap;
+    }
+    .action-grid{
+      display:grid;
+      gap:10px;
+    }
+
+    @keyframes fadeUp{
+      from{transform: translateY(10px); opacity:0}
+      to{transform: translateY(0); opacity:1}
+    }
+    @media (max-width: 1100px){
+      .main-grid{grid-template-columns: 1fr;}
+      .profile-card{grid-template-columns: 1fr;}
+      .avatar{width:140px;height:140px}
+      .stat-grid{grid-template-columns: repeat(2, minmax(0,1fr));}
+    }
+    @media (max-width: 640px){
+      .stat-grid{grid-template-columns: 1fr;}
+      .info-grid{grid-template-columns: 1fr;}
+      .user-info{text-align:left}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .card{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="staff_home.html" aria-label="Tourring staff home">
+        <div class="brand-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring Portal
+      </a>
+      <nav class="nav">
+        <a href="#profile">내 정보</a>
+        <a href="#stats">활동 통계</a>
+        <a href="#shortcuts">빠른 이동</a>
+      </nav>
+      <div class="user">
+        <div class="user-info">
+          <div class="user-name">스태프</div>
+          <div class="user-role">Guide / Helper</div>
+        </div>
+        <a class="btn ghost" href="staff_home.html">대시보드</a>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card profile-card" id="profile" style="--i:1">
+        <div class="avatar">MH</div>
+        <div class="profile-meta">
+          <h1>가이드/헬퍼 마이페이지</h1>
+          <p>내 프로필과 활동 정보를 한눈에 확인하고, 필요한 작업으로 빠르게 이동하세요.</p>
+          <div class="info-grid">
+            <div class="info-item">
+              <span>담당 지역</span>
+              <strong>부산</strong>
+            </div>
+            <div class="info-item">
+              <span>주 활동 언어</span>
+              <strong>한국어 · English</strong>
+            </div>
+            <div class="info-item">
+              <span>응답 목표</span>
+              <strong>2시간 이내</strong>
+            </div>
+            <div class="info-item">
+              <span>상태</span>
+              <strong>활동 중</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="stats" style="--i:2">
+        <div class="section-title">
+          <h2>활동 통계</h2>
+          <span>최근 30일 기준</span>
+        </div>
+        <div class="stat-grid">
+          <a class="stat stat-link" href="staff_home.html#confirmed" aria-label="확정 예약 보기">
+            <div class="stat-title">확정 예약</div>
+            <div class="stat-value">12</div>
+            <div class="stat-sub">가이드 투어 8 · 헬퍼 4</div>
+          </a>
+          <a class="stat stat-link" href="profile.html" aria-label="평균 평점 보기">
+            <div class="stat-title">평균 평점</div>
+            <div class="stat-value">4.9</div>
+            <div class="stat-sub">리뷰 28건</div>
+          </a>
+          <a class="stat stat-link" href="staff_home.html#requests" aria-label="응답 속도 관련 요청 보기">
+            <div class="stat-title">응답 속도</div>
+            <div class="stat-value">1h 12m</div>
+            <div class="stat-sub">목표 2h 이내</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="card" style="--i:3">
+        <div class="section-title">
+          <h2>다가오는 일정</h2>
+          <span>이번 주</span>
+        </div>
+        <div class="list">
+          <div class="list-item">
+            <div>
+              <strong>2/12 (수) 10:00</strong>
+              <div>해운대 문화 투어</div>
+            </div>
+            <span class="chip">확정</span>
+          </div>
+          <div class="list-item">
+            <div>
+              <strong>2/14 (금) 15:30</strong>
+              <div>부산 로컬 맛집 동행</div>
+            </div>
+            <span class="chip">대기</span>
+          </div>
+          <div class="list-item">
+            <div>
+              <strong>2/15 (토) 09:00</strong>
+              <div>광안리 포토 워크</div>
+            </div>
+            <span class="chip">확정</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="shortcuts" style="--i:4">
+        <div class="section-title">
+          <h2>빠른 이동</h2>
+          <span>자주 쓰는 메뉴</span>
+        </div>
+        <div class="action-grid">
+          <a class="btn primary" href="staff_home.html#requests">예약 요청 확인</a>
+          <a class="btn" href="staff_home.html#calendar">일정 관리 열기</a>
+          <a class="btn" href="message.html">메시지함 이동</a>
+          <a class="btn" href="profile.html">프로필 보기</a>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,793 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 마이페이지</title>
+  <style>
+    :root{
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --primary:#083D77;
+      --accent:#3DA5D9;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 16px;
+      --danger:#C81E1E;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{color:inherit}
+    .wrap{
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 8px 2px 18px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      color: var(--primary);
+      user-select:none;
+      text-decoration:none;
+    }
+    .logo-mark{
+      width:30px;height:30px;border-radius:10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .btn.danger{
+      border-color: #f3c7c7;
+      color: var(--danger);
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .profile-top{
+      display:flex;
+      gap:14px;
+      align-items:center;
+      margin-bottom: 16px;
+    }
+    .avatar{
+      width:72px;
+      height:72px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background:#fff;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+      color: var(--primary);
+      background-size: cover;
+      background-position: center;
+      overflow:hidden;
+    }
+    .avatar span{
+      font-size: 22px;
+    }
+    .photo-actions{
+      display:grid;
+      gap:6px;
+    }
+    .photo-hint{
+      font-size:12px;
+      color: var(--muted);
+      font-weight:800;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .sub{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight:800;
+    }
+    .info{
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight:900;
+    }
+    .row .value{
+      flex:1;
+      display:flex;
+      justify-content:flex-end;
+    }
+    .input{
+      width: 100%;
+      max-width: 240px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight:900;
+      color: var(--text);
+      background:#fff;
+      text-align:left;
+    }
+    .label{
+      color: var(--muted);
+      font-weight:800;
+    }
+    .section-title{
+      margin: 18px 0 10px;
+      font-size: 14px;
+      font-weight:1000;
+      color: var(--primary);
+    }
+    .list{
+      display:grid;
+      gap:10px;
+    }
+    .list-item{
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background:#fff;
+      display:grid;
+      gap:6px;
+    }
+    .list-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      font-weight:1000;
+      font-size:14px;
+    }
+    .list-sub{
+      font-size:12px;
+      color: var(--muted);
+      font-weight:800;
+      line-height:1.4;
+    }
+    .badge{
+      font-size:11px;
+      font-weight:1000;
+      padding:4px 8px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      color: var(--primary);
+      background:#fff;
+      white-space:nowrap;
+    }
+    .badge.confirmed{
+      background:#DCFCE7;
+      color:#0F766E;
+      border-color:#bbf7d0;
+    }
+    .badge.declined{
+      background:#FEE2E2;
+      color:#B91C1C;
+      border-color:#fecaca;
+    }
+    .badge.hold{
+      background:#FEF3C7;
+      color:#92400E;
+      border-color:#fde68a;
+    }
+    .list-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+      margin-top: 4px;
+    }
+    .mini-btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:12px;
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+    }
+    .mini-btn.danger{
+      border-color: #f3c7c7;
+      color: var(--danger);
+    }
+    .mini-btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .mini-btn:disabled{
+      opacity:.55;
+      cursor:not-allowed;
+    }
+    .mini-btn .icon{
+      width:14px;
+      height:14px;
+      display:inline-block;
+    }
+    .mini-btn .icon svg{
+      width:100%;
+      height:100%;
+      display:block;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top: 16px;
+      flex-wrap:wrap;
+    }
+    .empty{
+      text-align:center;
+      padding: 28px 10px;
+      color: var(--muted);
+      font-weight:800;
+      line-height:1.5;
+    }
+    @media (max-width:520px){
+      .row{flex-direction:column; align-items:flex-start;}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="logo" href="front.html" aria-label="Tourring logo">
+        <div class="logo-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </a>
+      <a class="btn" href="front.html">홈으로</a>
+      <div class='lang-slot' data-lang-slot></div>
+</header>
+
+    <div class="card" id="loggedInBox" style="display:none;">
+      <h1>마이페이지</h1>
+      <p class="sub">회원 정보</p>
+      <div class="profile-top">
+        <div class="avatar" id="avatar">
+          <span id="avatarInitial">T</span>
+        </div>
+        <div class="photo-actions">
+          <label class="btn" for="photoInput">사진등록</label>
+          <input id="photoInput" type="file" accept="image/*" hidden />
+          <div class="photo-hint">JPEG/PNG, 2MB 이하 (demo)</div>
+        </div>
+      </div>
+      <div class="info">
+        <div class="row">
+          <span class="label">아이디</span>
+          <span class="value" id="userId">-</span>
+        </div>
+        <div class="row">
+          <span class="label">이름</span>
+          <span class="value"><input class="input" id="userName" placeholder="이름 입력" /></span>
+        </div>
+        <div class="row">
+          <span class="label">이메일</span>
+          <span class="value"><input class="input" id="userEmail" type="email" placeholder="example@tourring.com" /></span>
+        </div>
+        <div class="row">
+          <span class="label">전화번호</span>
+          <span class="value"><input class="input" id="userPhone" placeholder="010-0000-0000" /></span>
+        </div>
+        <div class="row">
+          <span class="label">역할</span>
+          <span class="value" id="userRole">-</span>
+        </div>
+        <div class="row">
+          <span class="label">로그인</span>
+          <span class="value" id="loginAt">-</span>
+        </div>
+      </div>
+      <div class="section-title">예약 내역</div>
+      <div class="list" id="reservationList"></div>
+      <div class="empty" id="reservationEmpty" style="display:none;">예약 내역이 없습니다.</div>
+      <div class="actions">
+        <button class="btn primary" id="saveBtn" type="button">회원정보 변경</button>
+        <a class="btn" href="front.html">홈으로</a>
+        <button class="btn danger" id="logoutBtn" type="button">로그아웃</button>
+      </div>
+    </div>
+
+    <div class="card" id="loggedOutBox" style="display:none;">
+      <h1>마이페이지</h1>
+      <p class="sub">로그인이 필요합니다</p>
+      <div class="empty">
+        로그인 후 마이페이지를 이용하실 수 있습니다.
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="signin.html">로그인</a>
+        <a class="btn" href="login.html">회원가입</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const AUTH_KEYS = ["tourring_role", "tourring_role_label", "tourring_user", "tourring_login_at"];
+    const PROFILE_NAME_KEY = "tourring_user_name";
+    const PROFILE_ID_KEY = "tourring_user_id";
+    const PROFILE_EMAIL_KEY = "tourring_user_email";
+    const PROFILE_PHONE_KEY = "tourring_user_phone";
+    const PROFILE_PHOTO_KEY = "tourring_user_photo";
+    const USER_RESERVATION_KEY = "tourring_user_reservations";
+    const STATUS_MAP_KEY = "tourring_user_reservation_status_map";
+    const ROLE_LABEL = { guide: "가이드", helper: "로컬 헬퍼", traveler: "여행자" };
+
+    const loggedInBox = document.getElementById("loggedInBox");
+    const loggedOutBox = document.getElementById("loggedOutBox");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const userNameInput = document.getElementById("userName");
+    const saveBtn = document.getElementById("saveBtn");
+    const avatarEl = document.getElementById("avatar");
+    const avatarInitialEl = document.getElementById("avatarInitial");
+    const photoInput = document.getElementById("photoInput");
+    const userEmailInput = document.getElementById("userEmail");
+    const userPhoneInput = document.getElementById("userPhone");
+    const reservationList = document.getElementById("reservationList");
+    const reservationEmpty = document.getElementById("reservationEmpty");
+
+    function loadLocalList(key){
+      try{
+        const raw = localStorage.getItem(key);
+        if (!raw) return [];
+        const data = JSON.parse(raw);
+        return Array.isArray(data) ? data : [];
+      }catch{
+        return [];
+      }
+    }
+
+    function isLoggedIn(){
+      const role = localStorage.getItem("tourring_role");
+      const user = localStorage.getItem("tourring_user");
+      return !!role && !!user;
+    }
+
+    function formatLoginAt(raw){
+      if (!raw) return "-";
+      const date = new Date(raw);
+      if (Number.isNaN(date.getTime())) return raw;
+      return date.toLocaleString("ko-KR");
+    }
+
+    function getInitial(name, fallback){
+      const base = (name || fallback || "?").trim();
+      return base ? base[0].toUpperCase() : "?";
+    }
+
+    function renderAvatar(name, fallback){
+      const photo = localStorage.getItem(PROFILE_PHOTO_KEY);
+      if (photo) {
+        avatarEl.style.backgroundImage = `url("${photo}")`;
+        avatarInitialEl.style.display = "none";
+      } else {
+        avatarEl.style.backgroundImage = "";
+        avatarInitialEl.style.display = "block";
+        avatarInitialEl.textContent = getInitial(name, fallback);
+      }
+    }
+
+    function render(){
+      const loggedIn = isLoggedIn();
+      loggedInBox.style.display = loggedIn ? "block" : "none";
+      loggedOutBox.style.display = loggedIn ? "none" : "block";
+
+      if (!loggedIn) return;
+
+      const user = localStorage.getItem("tourring_user") || localStorage.getItem(PROFILE_ID_KEY) || "-";
+      const roleKey = localStorage.getItem("tourring_role");
+      const roleLabel = localStorage.getItem("tourring_role_label") || ROLE_LABEL[roleKey] || "-";
+      const loginAt = localStorage.getItem("tourring_login_at");
+      const storedName = localStorage.getItem(PROFILE_NAME_KEY) || "";
+      const storedEmail = localStorage.getItem(PROFILE_EMAIL_KEY) || "";
+      const storedPhone = localStorage.getItem(PROFILE_PHONE_KEY) || "";
+
+      document.getElementById("userId").textContent = user;
+      document.getElementById("userRole").textContent = roleLabel;
+      document.getElementById("loginAt").textContent = formatLoginAt(loginAt);
+      userNameInput.value = storedName;
+      userEmailInput.value = storedEmail;
+      userPhoneInput.value = storedPhone;
+      renderAvatar(storedName, user);
+      renderReservations({
+        name: storedName,
+        id: user
+      });
+    }
+
+    let currentReservations = [];
+    let statusMapReady = false;
+
+    function statusLabel(status){
+      const map = {
+        new: "요청됨",
+        requested: "요청됨",
+        hold: "문의",
+        confirmed: "예약 확정",
+        declined: "거절",
+        cancel_requested: "취소 요청"
+      };
+      return map[status] || "요청됨";
+    }
+
+    function statusClass(status){
+      if (status === "confirmed") return "confirmed";
+      if (status === "declined") return "declined";
+      if (status === "hold" || status === "cancel_requested") return "hold";
+      return "new";
+    }
+
+    function toReservationItem(raw){
+      return {
+        id: raw.id || raw.requestId || `req-${Date.now()}`,
+        customer: raw.customerName || raw.customer || raw.userName || "예약 고객",
+        userId: raw.userId || raw.customerId || "",
+        date: raw.date || "",
+        start: raw.start || raw.startTime || "",
+        end: raw.end || raw.endTime || "",
+        city: raw.city || "",
+        location: raw.location || raw.address || "",
+        headcount: Number(raw.headcount) || 1,
+        status: raw.status || raw.state || "requested"
+      };
+    }
+
+    function sortKey(item){
+      const date = item.date || "0000-00-00";
+      const time = item.start || "00:00";
+      const dt = `${date}T${time}`;
+      const ts = Date.parse(dt);
+      if (!Number.isNaN(ts)) return ts;
+      const idMatch = String(item.id || "").match(/req-(\d+)/);
+      return idMatch ? Number(idMatch[1]) : 0;
+    }
+
+    function detectStatusUpdates(list){
+      let prev = {};
+      try{
+        const raw = localStorage.getItem(STATUS_MAP_KEY);
+        if (raw) prev = JSON.parse(raw) || {};
+      }catch{
+        prev = {};
+      }
+
+      const next = {};
+      const newlyConfirmed = [];
+      list.forEach(item => {
+        const id = String(item.id);
+        next[id] = item.status;
+        if (statusMapReady && prev[id] && prev[id] !== "confirmed" && item.status === "confirmed") {
+          newlyConfirmed.push(item);
+        }
+      });
+
+      localStorage.setItem(STATUS_MAP_KEY, JSON.stringify(next));
+      if (!statusMapReady) statusMapReady = true;
+
+      if (newlyConfirmed.length) {
+        const label = newlyConfirmed.length === 1
+          ? "예약이 확정되었습니다."
+          : `예약 ${newlyConfirmed.length}건이 확정되었습니다.`;
+        alert(label);
+      }
+    }
+
+    function renderReservations(user){
+      const base = loadLocalList(USER_RESERVATION_KEY).map(toReservationItem);
+      const staff = loadLocalList("tourring_staff_requests").map(toReservationItem);
+      const list = base.length ? base : staff;
+
+      const filtered = list.filter(item => {
+        if (user.id && item.userId && item.userId === user.id) return true;
+        if (user.name && item.customer && item.customer === user.name) return true;
+        return false;
+      }).sort((a, b) => sortKey(b) - sortKey(a));
+
+      if (!reservationList || !reservationEmpty) return;
+      reservationList.innerHTML = "";
+
+      if (!filtered.length) {
+        reservationEmpty.style.display = "block";
+        return;
+      }
+      reservationEmpty.style.display = "none";
+
+      currentReservations = filtered;
+      detectStatusUpdates(filtered);
+      reservationList.innerHTML = filtered.map(item => {
+        const date = item.date || "날짜 미정";
+        const time = item.start && item.end ? `${item.start} ~ ${item.end}` : "시간 미정";
+        const place = [item.city, item.location].filter(Boolean).join(" · ") || "장소 미정";
+        const head = item.headcount ? `인원 ${item.headcount}명` : "인원 미정";
+        const label = statusLabel(item.status);
+        const cls = statusClass(item.status);
+        const isDeclined = item.status === "declined";
+        const isConfirmed = item.status === "confirmed";
+        return `
+          <div class="list-item" data-id="${item.id}">
+            <div class="list-top">
+              <span>${date} · ${time}</span>
+              <span class="badge ${cls}">${label}</span>
+            </div>
+            <div class="list-sub">${place}</div>
+            <div class="list-sub">${head}</div>
+            <div class="list-actions">
+              <button class="mini-btn" type="button" data-action="detail" data-id="${item.id}">상세보기</button>
+              ${isConfirmed ? `
+                <button class="mini-btn primary" type="button" data-action="pay" data-id="${item.id}">결제하기</button>
+              ` : ""}
+              ${isDeclined ? `
+                <button class="mini-btn danger" type="button" data-action="delete" data-id="${item.id}">
+                  <span class="icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="3 6 5 6 21 6"></polyline>
+                      <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                      <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
+                      <line x1="10" y1="11" x2="10" y2="17"></line>
+                      <line x1="14" y1="11" x2="14" y2="17"></line>
+                    </svg>
+                  </span>
+                  삭제
+                </button>
+              ` : `
+                <button class="mini-btn danger" type="button" data-action="cancel" data-id="${item.id}">취소요청</button>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateStatusInList(key, id, status){
+      const list = loadLocalList(key);
+      let updated = false;
+      const next = list.map(item => {
+        const itemId = item.id || item.requestId;
+        if (itemId === id) {
+          updated = true;
+          return { ...item, status };
+        }
+        return item;
+      });
+      if (updated) localStorage.setItem(key, JSON.stringify(next));
+      return updated;
+    }
+
+    function removeFromList(key, id){
+      const list = loadLocalList(key);
+      const next = list.filter(item => {
+        const itemId = item.id || item.requestId;
+        return itemId !== id;
+      });
+      if (next.length !== list.length) {
+        localStorage.setItem(key, JSON.stringify(next));
+        return true;
+      }
+      return false;
+    }
+
+    function getReservationById(id){
+      return currentReservations.find(item => item.id === id);
+    }
+
+    if (reservationList) {
+      reservationList.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        const id = btn.getAttribute("data-id");
+        const item = getReservationById(id);
+        if (!item) return;
+
+        if (action === "detail") {
+          const date = item.date || "날짜 미정";
+          const time = item.start && item.end ? `${item.start} ~ ${item.end}` : "시간 미정";
+          const place = [item.city, item.location].filter(Boolean).join(" · ") || "장소 미정";
+          const head = item.headcount ? `인원 ${item.headcount}명` : "인원 미정";
+          const statusText = statusLabel(item.status);
+          alert(
+            `예약 상세\n\n` +
+            `상태: ${statusText}\n` +
+            `일시: ${date} · ${time}\n` +
+            `장소: ${place}\n` +
+            `${head}`
+          );
+          return;
+        }
+
+        if (action === "pay") {
+          location.href = `payment.html?id=${encodeURIComponent(id)}`;
+          return;
+        }
+
+        if (action === "delete") {
+          if (!confirm("해당 예약을 삭제할까요?")) return;
+          const deletedUser = removeFromList(USER_RESERVATION_KEY, id);
+          const deletedStaff = removeFromList("tourring_staff_requests", id);
+          if (deletedUser || deletedStaff) {
+            render();
+            alert("예약이 삭제되었습니다.");
+          } else {
+            alert("삭제할 예약을 찾을 수 없습니다.");
+          }
+          return;
+        }
+
+        if (action === "cancel") {
+          if (!confirm("예약 취소를 요청할까요?")) return;
+          const status = "cancel_requested";
+          const updatedUser = updateStatusInList(USER_RESERVATION_KEY, id, status);
+          const updatedStaff = updateStatusInList("tourring_staff_requests", id, status);
+
+          if (!updatedUser) {
+            const staffList = loadLocalList("tourring_staff_requests");
+            const source = staffList.find(item => (item.id || item.requestId) === id);
+            if (source) {
+              const userId = localStorage.getItem("tourring_user") || localStorage.getItem(PROFILE_ID_KEY) || "";
+              const entry = {
+                id: source.id,
+                customer: source.customer,
+                userId,
+                date: source.date,
+                start: source.start,
+                end: source.end,
+                city: source.city,
+                location: source.location,
+                headcount: source.headcount,
+                status
+              };
+              const userList = loadLocalList(USER_RESERVATION_KEY);
+              userList.unshift(entry);
+              localStorage.setItem(USER_RESERVATION_KEY, JSON.stringify(userList));
+            }
+          }
+
+          if (updatedStaff || updatedUser) {
+            render();
+            alert("취소 요청이 접수되었습니다.");
+          } else {
+            alert("취소 요청을 처리할 수 없습니다.");
+          }
+        }
+      });
+    }
+
+    if (saveBtn) {
+      saveBtn.addEventListener("click", () => {
+        const name = userNameInput.value.trim();
+        const email = userEmailInput.value.trim();
+        const phone = userPhoneInput.value.trim();
+        if (!name) {
+          alert("이름을 입력해 주세요.");
+          userNameInput.focus();
+          return;
+        }
+        localStorage.setItem(PROFILE_NAME_KEY, name);
+        if (email) {
+          localStorage.setItem(PROFILE_EMAIL_KEY, email);
+        } else {
+          localStorage.removeItem(PROFILE_EMAIL_KEY);
+        }
+        if (phone) {
+          localStorage.setItem(PROFILE_PHONE_KEY, phone);
+        } else {
+          localStorage.removeItem(PROFILE_PHONE_KEY);
+        }
+        render();
+        alert("회원정보가 저장되었습니다.");
+      });
+    }
+
+    if (photoInput) {
+      photoInput.addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        if (file.size > 2 * 1024 * 1024) {
+          alert("2MB 이하 사진만 등록할 수 있습니다.");
+          photoInput.value = "";
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = String(reader.result || "");
+          if (!result) return;
+          localStorage.setItem(PROFILE_PHOTO_KEY, result);
+          render();
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    if (logoutBtn) {
+      logoutBtn.addEventListener("click", () => {
+        AUTH_KEYS.forEach((key) => localStorage.removeItem(key));
+        location.href = "front.html";
+      });
+    }
+
+    window.addEventListener("storage", (e) => {
+      const watchKeys = new Set([
+        "tourring_staff_requests",
+        "tourring_user_reservations",
+        PROFILE_NAME_KEY,
+        PROFILE_EMAIL_KEY,
+        PROFILE_PHONE_KEY,
+        "tourring_role",
+        "tourring_user"
+      ]);
+      if (!e.key || !watchKeys.has(e.key)) return;
+      if (!isLoggedIn()) return;
+      render();
+    });
+
+    setInterval(() => {
+      if (!isLoggedIn()) return;
+      render();
+    }, 5000);
+
+    render();
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+

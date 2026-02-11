@@ -1,0 +1,312 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 결제하기</title>
+  <style>
+    :root{
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --primary:#083D77;
+      --accent:#3DA5D9;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 16px;
+      --danger:#C81E1E;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{color:inherit}
+    .wrap{
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 8px 2px 18px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      color: var(--primary);
+      user-select:none;
+      text-decoration:none;
+    }
+    .logo-mark{
+      width:30px;height:30px;border-radius:10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+    }
+    .btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    h1{
+      margin:0 0 6px;
+      font-size: 22px;
+      letter-spacing:-.2px;
+    }
+    .sub{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight:800;
+    }
+    .info{
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .row{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      padding: 12px 0;
+      font-size: 14px;
+      font-weight:900;
+    }
+    .label{
+      color: var(--muted);
+      font-weight:800;
+    }
+    .payment-box{
+      margin-top: 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 14px;
+      display:grid;
+      gap:10px;
+    }
+    .pay-detail{
+      margin-top: 12px;
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      display:grid;
+      gap:8px;
+      font-size: 13px;
+      font-weight:900;
+    }
+    .pay-row{
+      display:flex;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .pay-row span{color: var(--muted); font-weight:900;}
+    .pay-total{
+      border-top: 1px solid var(--line);
+      padding-top: 8px;
+      font-size: 15px;
+      font-weight:1000;
+    }
+    .radio{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      font-weight:900;
+      font-size: 14px;
+    }
+    .actions{
+      display:flex;
+      gap:10px;
+      margin-top: 16px;
+      flex-wrap:wrap;
+    }
+    .empty{
+      text-align:center;
+      padding: 18px 10px;
+      color: var(--muted);
+      font-weight:800;
+      line-height:1.5;
+    }
+    @media (max-width:520px){
+      .row{flex-direction:column; align-items:flex-start;}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="logo" href="front.html" aria-label="Tourring logo">
+        <div class="logo-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </a>
+      <a class="btn" href="mypage.html">마이페이지</a>
+      <div class='lang-slot' data-lang-slot></div>
+</header>
+
+    <div class="card" id="paymentCard" style="display:none;">
+      <h1>결제하기</h1>
+      <p class="sub">예약 정보를 확인하고 결제를 진행하세요.</p>
+      <div class="info">
+        <div class="row">
+          <span class="label">예약번호</span>
+          <span id="payId">-</span>
+        </div>
+        <div class="row">
+          <span class="label">일시</span>
+          <span id="payDate">-</span>
+        </div>
+        <div class="row">
+          <span class="label">장소</span>
+          <span id="payPlace">-</span>
+        </div>
+        <div class="row">
+          <span class="label">인원</span>
+          <span id="payHead">-</span>
+        </div>
+        <div class="row">
+          <span class="label">결제금액</span>
+          <span id="payAmount">요금 협의</span>
+        </div>
+      </div>
+
+      <div class="payment-box">
+        <div style="font-weight:1000;">결제 수단</div>
+        <label class="radio"><input type="radio" name="payMethod" value="card" checked /> 카드 결제</label>
+        <label class="radio"><input type="radio" name="payMethod" value="transfer" /> 계좌 이체</label>
+        <label class="radio"><input type="radio" name="payMethod" value="easy" /> 간편 결제</label>
+      </div>
+      <div class="pay-detail" id="payDetail" style="display:none;">
+        <div class="pay-row"><span>서비스 금액</span><strong id="payBase">-</strong></div>
+        <div class="pay-row"><span>서비스 수수료 (10%)</span><strong id="payFee">-</strong></div>
+        <div class="pay-row pay-total"><span>총 결제금액</span><strong id="payTotal">-</strong></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn primary" id="payBtn" type="button">결제하기(데모)</button>
+        <a class="btn" href="mypage.html">나중에</a>
+      </div>
+    </div>
+
+    <div class="card" id="emptyCard" style="display:none;">
+      <h1>결제하기</h1>
+      <p class="sub">예약 정보를 찾을 수 없습니다</p>
+      <div class="empty">마이페이지에서 예약을 선택해 주세요.</div>
+      <div class="actions">
+        <a class="btn primary" href="mypage.html">마이페이지로</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function getParam(key){
+      const url = new URL(window.location.href);
+      return url.searchParams.get(key);
+    }
+
+    function loadLocalList(key){
+      try{
+        const raw = localStorage.getItem(key);
+        if (!raw) return [];
+        const data = JSON.parse(raw);
+        return Array.isArray(data) ? data : [];
+      }catch{
+        return [];
+      }
+    }
+
+    function findReservation(id){
+      if (!id) return null;
+      const list = loadLocalList("tourring_user_reservations");
+      return list.find(item => (item.id || item.requestId) === id) || null;
+    }
+
+    function formatDateTime(item){
+      if (!item) return "-";
+      const date = item.date || "날짜 미정";
+      const start = item.start || item.startTime;
+      const end = item.end || item.endTime;
+      if (start && end) return `${date} · ${start} ~ ${end}`;
+      return date;
+    }
+
+    const id = getParam("id");
+    const data = findReservation(id);
+    const paymentCard = document.getElementById("paymentCard");
+    const emptyCard = document.getElementById("emptyCard");
+
+    if (!data) {
+      emptyCard.style.display = "block";
+    } else {
+      paymentCard.style.display = "block";
+      document.getElementById("payId").textContent = data.id || data.requestId || "-";
+      document.getElementById("payDate").textContent = formatDateTime(data);
+      const place = [data.city, data.location || data.address].filter(Boolean).join(" · ") || "장소 미정";
+      document.getElementById("payPlace").textContent = place;
+      const head = data.headcount ? `${data.headcount}명` : "인원 미정";
+      document.getElementById("payHead").textContent = head;
+      if (typeof data.estimate === "number") {
+        const hasBase = typeof data.baseAmount === "number";
+        const hasFee = typeof data.feeAmount === "number";
+        const base = hasBase ? data.baseAmount : data.estimate;
+        const fee = hasFee ? data.feeAmount : Math.round(base * 0.1);
+        const total = (hasBase || hasFee) ? data.estimate : base + fee;
+
+        document.getElementById("payAmount").textContent = `₩${total.toLocaleString("ko-KR")}`;
+        document.getElementById("payBase").textContent = `₩${base.toLocaleString("ko-KR")}`;
+        document.getElementById("payFee").textContent = `₩${fee.toLocaleString("ko-KR")}`;
+        document.getElementById("payTotal").textContent = `₩${total.toLocaleString("ko-KR")}`;
+        document.getElementById("payDetail").style.display = "grid";
+      }
+    }
+
+    document.getElementById("payBtn")?.addEventListener("click", () => {
+      alert("결제 완료(데모)\n\n실제 결제는 서버 연동이 필요합니다.");
+      location.href = "mypage.html";
+    });
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+

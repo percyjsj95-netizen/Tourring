@@ -1,0 +1,49 @@
+# 가이드
+
+목적
+- 개인 홈페이지(로컬 개발 및 간단 배포)를 빠르게 시작하기 위한 최소 가이드.
+
+폴더 구조 (권장)
+- /홈페이지
+    - index.html
+    - css/
+        - styles.css
+    - js/
+        - main.js
+    - assets/
+        - images/
+        - fonts/
+
+필수 파일 템플릿
+- index.html: 기본 HTML 뼈대, meta(utf-8, viewport), css/js 링크
+- css/styles.css: 리셋 + 기본 레이아웃(헤더, 콘텐츠, 푸터)
+- js/main.js: DOMContentLoaded 이벤트 핸들러 자리
+
+개발 절차
+1. index.html 생성 → 기본 레이아웃 마크업 추가
+2. styles.css로 스타일링 (반응형 그리드 또는 flex 사용)
+3. main.js로 인터랙션(네비게이션 토글, 폼 검증 등)
+4. 로컬에서 확인:
+     - 간단 서버: `python -m http.server 8000` 또는 `npx live-server`
+5. 브라우저 검사도구로 반응형·접근성 점검
+
+접근성/성능 체크 포인트
+- 이미지에 alt 속성 추가
+- 의미있는 시맨틱 태그(header, nav, main, footer)
+- 모바일 뷰포트 설정(meta viewport)
+- 불필요한 리소스 지양, 이미지 최적화
+
+간단 배포
+- GitHub Pages: 저장소 생성 → main 브랜치에 푸시 → Settings > Pages에서 배포
+- Netlify/Vercel: 레포지토리 연결 후 자동 배포
+
+팁
+- CSS 변수 사용으로 테마 관리
+- 모듈식 JS, 작은 파일 단위로 유지
+- 빌드 도구는 필요 시 도입 (Vite, webpack 등)
+
+참고 명령 예시
+- 개발 서버: `python -m http.server 8000`
+- 깃 초기화: `git init` → `git add .` → `git commit -m "init"` → 원격에 푸시
+
+끝.

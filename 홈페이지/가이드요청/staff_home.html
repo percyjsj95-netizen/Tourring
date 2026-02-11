@@ -1,0 +1,1052 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | Guide & Helper Portal</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap');
+
+    :root{
+      --bg:#f3f7ff;
+      --bg-2:#e8f2ff;
+      --card:#ffffff;
+      --ink:#102a43;
+      --muted:#5b718a;
+      --line:#d7e6f5;
+      --primary:#0b3c5d;
+      --accent:#21b3a6;
+      --accent-2:#4ea3ff;
+      --warn:#c9852b;
+      --danger:#d0555a;
+      --ok:#1f9d8a;
+      --shadow: 0 22px 45px rgba(16, 42, 67, 0.12);
+      --radius: 20px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: "Plus Jakarta Sans", "Noto Sans KR", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(900px 460px at 5% -10%, rgba(78,163,255,.25), transparent 60%),
+        radial-gradient(860px 520px at 110% 10%, rgba(33,179,166,.22), transparent 58%),
+        linear-gradient(180deg, #f7fbff 0%, var(--bg-2) 100%);
+      min-height: 100vh;
+    }
+    body.locked{overflow:hidden}
+
+    .orb{
+      position:fixed;
+      border-radius:999px;
+      filter: blur(0px);
+      opacity: .55;
+      z-index: 0;
+      pointer-events:none;
+    }
+    .orb.one{
+      width: 360px; height: 360px;
+      background: radial-gradient(circle at 30% 30%, rgba(78,163,255,.5), rgba(78,163,255,.12));
+      top:-140px; left:-120px;
+    }
+    .orb.two{
+      width: 420px; height: 420px;
+      background: radial-gradient(circle at 70% 30%, rgba(33,179,166,.45), rgba(33,179,166,.12));
+      bottom:-160px; right:-140px;
+    }
+
+    .wrap{
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 22px 20px 80px;
+      position:relative;
+      z-index: 1;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding: 6px 0 22px;
+      flex-wrap:wrap;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color: var(--primary);
+      font-weight:800;
+      letter-spacing:-.3px;
+    }
+    .brand-mark{
+      width:40px;height:40px;border-radius:14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent-2));
+      color:#fff;display:grid;place-items:center;
+      font-weight:800;
+      box-shadow: var(--shadow);
+    }
+    .nav{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .nav a{
+      text-decoration:none;
+      color: var(--primary);
+      font-weight:700;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border:1px solid transparent;
+      background: rgba(255,255,255,.6);
+    }
+    .nav a:hover{border-color: var(--line)}
+
+    .user{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .user-info{
+      display:grid;
+      gap:4px;
+      text-align:right;
+    }
+    .user-name{font-weight:800; font-size:14px;}
+    .user-role{color: var(--muted); font-weight:700; font-size:12px;}
+
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, var(--primary), var(--accent-2));
+      color:#fff;
+      border-color: transparent;
+      box-shadow: var(--shadow);
+    }
+    .btn.ghost{
+      background: rgba(255,255,255,.65);
+    }
+
+    .main-grid{
+      display:grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap:18px;
+      align-items:start;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: fadeUp .5s ease both;
+      animation-delay: calc(var(--i, 1) * .05s);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:16px;
+      align-items:stretch;
+    }
+    .eyebrow{
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.2em;
+      color: var(--accent);
+      font-weight:700;
+    }
+    .hero h1{
+      margin:10px 0 8px;
+      font-size:28px;
+      letter-spacing:-.6px;
+    }
+    .hero p{margin:0;color:var(--muted);font-weight:600;line-height:1.6}
+    .hero-actions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:16px;
+    }
+
+    .hero-panel{
+      display:grid;
+      gap:12px;
+    }
+    .stat-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+    }
+    .stat{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #f7fbff;
+    }
+    .stat-title{font-size:12px;color:var(--muted);font-weight:700}
+    .stat-value{font-size:20px;font-weight:800;margin-top:6px}
+    .stat-sub{font-size:11px;color:var(--muted);margin-top:4px;font-weight:600}
+
+    .mini-card{
+      border:1px dashed var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+    }
+    .mini-title{font-weight:800;font-size:13px;margin-bottom:8px}
+    .mini-list{display:grid;gap:8px;font-size:12px;color:var(--muted);font-weight:600}
+    .mini-item{display:flex;align-items:center;justify-content:space-between}
+
+    .section-title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      margin-bottom: 12px;
+    }
+    .section-title h2{margin:0;font-size:18px;letter-spacing:-.2px}
+    .section-title span{color:var(--muted);font-weight:600;font-size:12px}
+
+    .tabs{
+      display:flex;
+      gap:6px;
+      flex-wrap:wrap;
+    }
+    .tab{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-weight:700;
+      font-size:12px;
+      cursor:pointer;
+      color: var(--primary);
+    }
+    .tab.active{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+
+    .request-list{display:grid;gap:12px}
+    .request-card{
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding: 14px;
+      display:grid;
+      gap:10px;
+      background:#fff;
+    }
+    .req-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .req-name{font-weight:800;font-size:14px}
+    .req-meta{color:var(--muted);font-size:12px;font-weight:600}
+    .status{
+      padding:4px 10px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:700;
+      border:1px solid transparent;
+    }
+    .status.new{background:#e6f4ff;color:#1d4ed8;border-color:#bfdbfe}
+    .status.hold{background:#fff6e9;color:#b45309;border-color:#fed7aa}
+    .status.confirmed{background:#e9fbf7;color:#0f766e;border-color:#99f6e4}
+    .status.done{background:#f1f5f9;color:#475569;border-color:#cbd5f5}
+    .status.declined{background:#fff1f2;color:#be123c;border-color:#fecdd3}
+
+    .req-grid{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:8px 14px;
+      font-size:12px;
+      color: var(--muted);
+      font-weight:600;
+    }
+    .req-grid strong{color: var(--ink)}
+
+    .req-note{
+      font-size:12px;
+      color: var(--muted);
+      background:#f8fbff;
+      border-radius: 12px;
+      padding: 8px 10px;
+      border:1px dashed var(--line);
+    }
+
+    .req-actions{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .empty{
+      text-align:center;
+      color: var(--muted);
+      font-weight:700;
+      padding: 16px 0;
+      font-size:13px;
+    }
+
+    .confirmed-list{display:grid;gap:10px}
+    .confirmed-item{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      background:#f9fcff;
+      font-size:12px;
+      font-weight:600;
+    }
+    .confirmed-item strong{font-size:13px;color:var(--ink)}
+
+    .calendar-grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:10px;
+    }
+    .day-card{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background:#fff;
+      display:grid;
+      gap:10px;
+    }
+    .day-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .day-title{font-weight:800;font-size:13px}
+    .day-meta{font-size:11px;color:var(--muted);font-weight:600}
+    .day-badge{padding:4px 8px;border-radius:999px;background:#f0f7ff;color:#1d4ed8;font-weight:700;font-size:11px}
+
+    .slot-row{display:flex;gap:6px;flex-wrap:wrap}
+    .slot{
+      border:1px solid var(--line);
+      padding:6px 8px;
+      border-radius: 10px;
+      font-size:11px;
+      font-weight:700;
+      background:#f7fbff;
+      cursor:pointer;
+    }
+    .slot.off{
+      background:#fff1f2;
+      border-color:#fecdd3;
+      color:#be123c;
+    }
+
+    .block-form{
+      display:grid;
+      gap:10px;
+    }
+    .field-row{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    .field{
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display:grid;
+      gap:6px;
+      background:#fff;
+    }
+    .field label{font-size:11px;color:var(--muted);font-weight:700}
+    .field input{
+      border:0;
+      outline:none;
+      font-weight:700;
+      font-size:13px;
+      font-family: inherit;
+    }
+
+    .block-list{display:grid;gap:8px;margin-top:12px}
+    .block-item{
+      border:1px dashed var(--line);
+      border-radius: 12px;
+      padding: 10px;
+      display:flex;
+      justify-content:space-between;
+      gap:8px;
+      align-items:center;
+      font-size:12px;
+      color: var(--muted);
+      font-weight:600;
+    }
+
+    .gate{
+      position:fixed;
+      inset:0;
+      background: rgba(8, 24, 38, .55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index: 10;
+      padding: 20px;
+    }
+    .gate-card{
+      width:min(460px, 100%);
+      background:#fff;
+      border-radius: 18px;
+      padding: 22px;
+      text-align:center;
+      box-shadow: var(--shadow);
+      border:1px solid var(--line);
+    }
+    .gate-card h3{margin:0 0 8px;font-size:20px}
+    .gate-card p{margin:0;color:var(--muted);font-weight:600;line-height:1.6}
+    .gate-card .btn{margin-top:14px}
+
+    @keyframes fadeUp{
+      from{transform: translateY(10px); opacity:0}
+      to{transform: translateY(0); opacity:1}
+    }
+
+    @media (max-width: 1100px){
+      .main-grid{grid-template-columns: 1fr;}
+      .hero{grid-template-columns: 1fr;}
+      .calendar-grid{grid-template-columns: repeat(2, minmax(0,1fr));}
+    }
+    @media (max-width: 640px){
+      .stat-grid{grid-template-columns: 1fr;}
+      .req-grid{grid-template-columns: 1fr;}
+      .calendar-grid{grid-template-columns: 1fr;}
+      .field-row{grid-template-columns: 1fr;}
+      .user-info{text-align:left}
+    }
+    @media (prefers-reduced-motion: reduce){
+      .card{animation:none}
+    }
+  </style>
+</head>
+<body>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="staff_home.html" aria-label="Tourring staff home">
+        <div class="brand-mark">T</div>
+        Tourring Portal
+      </a>
+      <nav class="nav">
+        <a href="#requests">예약 요청</a>
+        <a href="#confirmed">확정 일정</a>
+        <a href="#calendar">일정 관리</a>
+        <a href="message.html">메시지</a>
+      </nav>
+      <div class="user">
+        <div class="user-info">
+          <div class="user-name" id="userName">스태프</div>
+          <div class="user-role" id="userRole">-</div>
+        </div>
+        <button class="btn ghost" id="logoutBtn" type="button">로그아웃</button>
+      </div>
+    </header>
+
+    <main class="main-grid">
+      <section class="card hero" style="--i:1">
+        <div>
+          <div class="eyebrow">Guide & Helper Desk</div>
+          <h1>예약 요청을 빠르게 정리하고 오늘 일정을 관리하세요.</h1>
+          <p>요청이 들어오면 바로 확인하고, 일정 가능 여부를 설정한 뒤 확정 예약을 운영할 수 있습니다.</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#requests">요청 바로 보기</a>
+            <a class="btn" href="#calendar">일정 편집</a>
+          </div>
+        </div>
+        <div class="hero-panel">
+          <div class="stat-grid">
+            <div class="stat">
+              <div class="stat-title">대기 요청</div>
+              <div class="stat-value" id="pendingCount">0</div>
+              <div class="stat-sub">48시간 내 응답 권장</div>
+            </div>
+            <div class="stat">
+              <div class="stat-title">확정 예약</div>
+              <div class="stat-value" id="confirmedCount">0</div>
+              <div class="stat-sub">이번 주 기준</div>
+            </div>
+            <div class="stat">
+              <div class="stat-title">오늘 일정</div>
+              <div class="stat-value" id="todayCount">0</div>
+              <div class="stat-sub" id="todayHint">다음 예약 없음</div>
+            </div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-title">오늘 일정 타임라인</div>
+            <div class="mini-list" id="todayList"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" id="requests" style="--i:2">
+        <div class="section-title">
+          <div>
+            <h2>예약 요청</h2>
+            <span>새로운 요청을 확인하고 승인/거절을 처리하세요.</span>
+          </div>
+          <div class="tabs" id="requestTabs"></div>
+        </div>
+        <div class="request-list" id="requestList"></div>
+      </section>
+
+      <section class="card" id="confirmed" style="--i:3">
+        <div class="section-title">
+          <div>
+            <h2>확정 일정</h2>
+            <span>승인된 예약을 한 번에 확인합니다.</span>
+          </div>
+          <a class="btn" href="#calendar">주간 캘린더</a>
+        </div>
+        <div class="confirmed-list" id="confirmedList"></div>
+      </section>
+
+      <section class="card" id="calendar" style="--i:4">
+        <div class="section-title">
+          <div>
+            <h2>이번 주 스케줄</h2>
+            <span>오전/오후/저녁 가능 여부를 클릭해서 수정하세요.</span>
+          </div>
+          <button class="btn" id="openAllBtn" type="button">이번 주 전체 오픈</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="card" style="--i:5">
+        <div class="section-title">
+          <div>
+            <h2>휴무/블록 등록</h2>
+            <span>특정 시간대를 막아 두면 일정에 반영됩니다.</span>
+          </div>
+        </div>
+        <form class="block-form" id="blockForm">
+          <div class="field-row">
+            <div class="field">
+              <label for="blockDate">날짜</label>
+              <input id="blockDate" type="date" required />
+            </div>
+            <div class="field">
+              <label for="blockReason">사유</label>
+              <input id="blockReason" type="text" placeholder="예: 개인 일정" required />
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field">
+              <label for="blockStart">시작 시간</label>
+              <input id="blockStart" type="time" required />
+            </div>
+            <div class="field">
+              <label for="blockEnd">종료 시간</label>
+              <input id="blockEnd" type="time" required />
+            </div>
+          </div>
+          <button class="btn primary" type="submit">블록 추가</button>
+        </form>
+        <div class="block-list" id="blockList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="gate" id="accessGate">
+    <div class="gate-card">
+      <h3>가이드/로컬 헬퍼 전용 포털입니다</h3>
+      <p>로그인 후 예약 요청과 일정 관리를 이용하실 수 있습니다.</p>
+      <a class="btn primary" href="signin.html">로그인 하러 가기</a>
+    </div>
+  </div>
+
+  <script>
+    const ROLE_LABEL = { guide: "전문 가이드", helper: "로컬 헬퍼" };
+    const roleKey = localStorage.getItem("tourring_role");
+    const roleLabel = ROLE_LABEL[roleKey];
+    const userName = localStorage.getItem("tourring_user") || "스태프";
+
+    const gate = document.getElementById("accessGate");
+    if (!roleLabel) {
+      gate.style.display = "flex";
+      document.body.classList.add("locked");
+    } else {
+      document.getElementById("userName").textContent = userName;
+      document.getElementById("userRole").textContent = roleLabel;
+    }
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      ["tourring_role", "tourring_role_label", "tourring_user", "tourring_login_at"].forEach(k => localStorage.removeItem(k));
+      location.href = "signin.html";
+    });
+
+    const requestStateKey = "tourring_staff_request_state";
+    const availabilityKey = "tourring_staff_availability";
+    const blockKey = "tourring_staff_blocks";
+
+    const dayNames = ["일", "월", "화", "수", "목", "금", "토"];
+
+    const requestTabs = [
+      { key: "all", label: "전체" },
+      { key: "new", label: "대기" },
+      { key: "hold", label: "문의" },
+      { key: "confirmed", label: "확정" },
+      { key: "declined", label: "거절" }
+    ];
+
+    let activeFilter = "all";
+    let requestState = loadJSON(requestStateKey, {});
+    let availability = loadJSON(availabilityKey, {});
+    let blocks = loadJSON(blockKey, []);
+
+    function loadJSON(key, fallback){
+      try{
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        return JSON.parse(raw);
+      }catch{
+        return fallback;
+      }
+    }
+
+    function saveJSON(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    function pad(n){
+      return String(n).padStart(2, "0");
+    }
+
+    function formatISO(date){
+      return `${date.getFullYear()}-${pad(date.getMonth()+1)}-${pad(date.getDate())}`;
+    }
+
+    function datePlus(days){
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      return formatISO(d);
+    }
+
+    function formatDateLabel(iso){
+      if (!iso) return "-";
+      const parts = iso.split("-");
+      const d = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      const label = `${d.getMonth()+1}/${d.getDate()}(${dayNames[d.getDay()]})`;
+      return label;
+    }
+
+    function toMinutes(t){
+      if (!t) return 0;
+      const [h, m] = t.split(":").map(Number);
+      return (h * 60) + (m || 0);
+    }
+
+    function hoursBetween(start, end){
+      const diff = toMinutes(end) - toMinutes(start);
+      if (diff <= 0) return 0;
+      return diff / 60;
+    }
+
+    function parsePrice(text){
+      if (!text) return null;
+      const match = String(text).match(/[0-9,]+/);
+      if (!match) return null;
+      return Number(match[0].replace(/,/g, "")) || null;
+    }
+
+    function formatWon(value){
+      if (value == null) return "요금 협의";
+      return `₩${Number(value).toLocaleString("ko-KR")}`;
+    }
+
+    function buildSeedRequests(){
+      return [
+        {
+          id: "seed-1",
+          customer: "김하린",
+          service: "guide",
+          date: datePlus(1),
+          start: "10:00",
+          end: "14:00",
+          city: "부산",
+          location: "부산역",
+          headcount: 2,
+          note: "역사 + 카페 코스 요청",
+          status: "new",
+          channel: "웹"
+        },
+        {
+          id: "seed-2",
+          customer: "이도윤",
+          service: "helper",
+          date: datePlus(2),
+          start: "16:00",
+          end: "19:00",
+          city: "부산",
+          location: "광안리",
+          headcount: 1,
+          note: "촬영 + 쇼핑 동선",
+          status: "new",
+          channel: "앱"
+        },
+        {
+          id: "seed-3",
+          customer: "오지안",
+          service: "guide",
+          date: datePlus(4),
+          start: "09:30",
+          end: "12:30",
+          city: "서울",
+          location: "서울역",
+          headcount: 3,
+          note: "가족 여행, 이동 동선 최소화",
+          status: "hold",
+          channel: "리퍼럴"
+        }
+      ];
+    }
+
+    function buildSessionRequest(){
+      const raw = sessionStorage.getItem("tourring_reservation");
+      if (!raw) return null;
+      try{
+        const data = JSON.parse(raw);
+        const profile = data.profile || {};
+        const baseId = data.agreedAt || String(Date.now());
+        const hours = hoursBetween(data.startTime, data.endTime);
+        const basePrice = parsePrice(profile.price);
+        const estimate = basePrice && hours ? Math.round(basePrice * hours) : null;
+
+        return {
+          id: `session-${baseId}`,
+          customer: "예약 고객",
+          service: profile.type === "helper" ? "helper" : "guide",
+          date: data.date || formatISO(new Date()),
+          start: data.startTime || "10:00",
+          end: data.endTime || "12:00",
+          city: data.city || "미정",
+          location: data.address || "장소 미정",
+          headcount: Number(data.headcount) || 1,
+          note: data.requestNote || data.meetingNote || "요청 메시지 없음",
+          status: "new",
+          channel: "예약 폼",
+          estimate
+        };
+      }catch{
+        return null;
+      }
+    }
+
+    const sessionRequest = buildSessionRequest();
+    const requestData = [
+      ...buildSeedRequests(),
+      ...(sessionRequest ? [sessionRequest] : [])
+    ];
+
+    function getStatus(req){
+      return requestState[req.id]?.status || req.status || "new";
+    }
+
+    function setStatus(id, status){
+      requestState[id] = { status, updatedAt: new Date().toISOString() };
+      saveJSON(requestStateKey, requestState);
+      renderAll();
+    }
+
+    function countByStatus(status){
+      return requestData.filter(r => getStatus(r) === status).length;
+    }
+
+    function filterRequests(){
+      if (activeFilter === "all") return requestData;
+      return requestData.filter(r => getStatus(r) === activeFilter);
+    }
+
+    function renderTabs(){
+      const wrap = document.getElementById("requestTabs");
+      wrap.innerHTML = requestTabs.map(tab => {
+        const cls = tab.key === activeFilter ? "tab active" : "tab";
+        return `<button class="${cls}" data-filter="${tab.key}" type="button">${tab.label}</button>`;
+      }).join("");
+    }
+
+    function renderRequests(){
+      const wrap = document.getElementById("requestList");
+      const list = filterRequests();
+      if (!list.length){
+        wrap.innerHTML = `<div class="empty">표시할 요청이 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(req => {
+        const status = getStatus(req);
+        const statusLabel = {
+          new: "신규",
+          hold: "문의",
+          confirmed: "확정",
+          declined: "거절",
+          done: "완료"
+        }[status] || "대기";
+        const serviceLabel = req.service === "helper" ? "로컬 헬퍼" : "전문 가이드";
+        const estimate = req.estimate ? formatWon(req.estimate) : "요금 협의";
+
+        const actionButtons = status === "done"
+          ? `<a class="btn" href="message.html">메시지</a>`
+          : `
+              ${status !== "confirmed" ? `<button class="btn primary" data-action="confirm">수락</button>` : ""}
+              ${status !== "declined" ? `<button class="btn" data-action="decline">거절</button>` : ""}
+              ${status !== "hold" ? `<button class="btn" data-action="hold">추가 문의</button>` : ""}
+              <a class="btn" href="message.html">메시지</a>
+            `;
+
+        return `
+          <article class="request-card" data-id="${req.id}">
+            <div class="req-head">
+              <div>
+                <div class="req-name">${req.customer}</div>
+                <div class="req-meta">${serviceLabel} · ${req.headcount}명 · ${req.city}</div>
+              </div>
+              <span class="status ${status}">${statusLabel}</span>
+            </div>
+            <div class="req-grid">
+              <div><strong>일정</strong> ${formatDateLabel(req.date)} · ${req.start} ~ ${req.end}</div>
+              <div><strong>장소</strong> ${req.location}</div>
+              <div><strong>채널</strong> ${req.channel || "-"}</div>
+              <div><strong>예상 요금</strong> ${estimate}</div>
+            </div>
+            <div class="req-note">요청: ${req.note}</div>
+            <div class="req-actions">
+              ${actionButtons}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderConfirmed(){
+      const wrap = document.getElementById("confirmedList");
+      const confirmed = requestData.filter(r => getStatus(r) === "confirmed");
+      if (!confirmed.length){
+        wrap.innerHTML = `<div class="empty">확정된 일정이 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = confirmed.map(req => {
+        return `
+          <div class="confirmed-item">
+            <div>
+              <strong>${formatDateLabel(req.date)} ${req.start} ~ ${req.end}</strong>
+              <div>${req.customer} · ${req.location}</div>
+            </div>
+            <button class="btn" data-action="complete" data-id="${req.id}">완료 처리</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderToday(){
+      const todayIso = formatISO(new Date());
+      const todayList = requestData
+        .filter(r => getStatus(r) === "confirmed" && r.date === todayIso)
+        .sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+
+      document.getElementById("todayCount").textContent = todayList.length;
+      document.getElementById("todayHint").textContent = todayList.length
+        ? `다음 예약 ${todayList[0].start}`
+        : "다음 예약 없음";
+
+      const wrap = document.getElementById("todayList");
+      if (!todayList.length){
+        wrap.innerHTML = `<div class="empty">오늘 확정된 일정이 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = todayList.map(item => `
+        <div class="mini-item">
+          <span>${item.start} ${item.customer}</span>
+          <span>${item.location}</span>
+        </div>
+      `).join("");
+    }
+
+    function renderStats(){
+      const pending = countByStatus("new") + countByStatus("hold");
+      const confirmed = countByStatus("confirmed");
+      document.getElementById("pendingCount").textContent = pending;
+      document.getElementById("confirmedCount").textContent = confirmed;
+    }
+
+    function getWeekDates(){
+      const list = [];
+      for (let i = 0; i < 7; i++) {
+        list.push(datePlus(i));
+      }
+      return list;
+    }
+
+    function getAvailability(date){
+      return availability[date] || { am: true, pm: true, eve: true };
+    }
+
+    function toggleAvailability(date, slot){
+      const current = getAvailability(date);
+      const next = { ...current, [slot]: !current[slot] };
+      availability[date] = next;
+      saveJSON(availabilityKey, availability);
+      renderCalendar();
+    }
+
+    function renderCalendar(){
+      const wrap = document.getElementById("calendarGrid");
+      const week = getWeekDates();
+
+      wrap.innerHTML = week.map(date => {
+        const pending = requestData.filter(r => r.date === date && ["new", "hold"].includes(getStatus(r))).length;
+        const confirmed = requestData.filter(r => r.date === date && getStatus(r) === "confirmed").length;
+        const blocked = blocks.filter(b => b.date === date).length;
+        const avail = getAvailability(date);
+
+        return `
+          <div class="day-card" data-date="${date}">
+            <div class="day-head">
+              <div>
+                <div class="day-title">${formatDateLabel(date)}</div>
+                <div class="day-meta">대기 ${pending} · 블록 ${blocked}</div>
+              </div>
+              <span class="day-badge">확정 ${confirmed}</span>
+            </div>
+            <div class="slot-row">
+              <button class="slot ${avail.am ? "" : "off"}" data-slot="am" type="button">오전</button>
+              <button class="slot ${avail.pm ? "" : "off"}" data-slot="pm" type="button">오후</button>
+              <button class="slot ${avail.eve ? "" : "off"}" data-slot="eve" type="button">저녁</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBlocks(){
+      const wrap = document.getElementById("blockList");
+      if (!blocks.length){
+        wrap.innerHTML = `<div class="empty">등록된 블록이 없습니다.</div>`;
+        return;
+      }
+      const sorted = [...blocks].sort((a, b) => a.date.localeCompare(b.date));
+      wrap.innerHTML = sorted.map(item => `
+        <div class="block-item" data-id="${item.id}">
+          <div>
+            <strong>${formatDateLabel(item.date)} ${item.start} ~ ${item.end}</strong>
+            <div>${item.reason}</div>
+          </div>
+          <button class="btn" data-action="remove-block" type="button">삭제</button>
+        </div>
+      `).join("");
+    }
+
+    function renderAll(){
+      renderTabs();
+      renderRequests();
+      renderConfirmed();
+      renderStats();
+      renderToday();
+      renderCalendar();
+      renderBlocks();
+    }
+
+    document.getElementById("requestTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-filter]");
+      if (!btn) return;
+      activeFilter = btn.getAttribute("data-filter");
+      renderAll();
+    });
+
+    document.getElementById("requestList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const card = btn.closest(".request-card");
+      if (!card) return;
+      const id = card.getAttribute("data-id");
+      const action = btn.getAttribute("data-action");
+
+      if (action === "confirm") setStatus(id, "confirmed");
+      if (action === "decline") setStatus(id, "declined");
+      if (action === "hold") setStatus(id, "hold");
+    });
+
+    document.getElementById("confirmedList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action='complete']");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      setStatus(id, "done");
+    });
+
+    document.getElementById("calendarGrid").addEventListener("click", (e) => {
+      const slot = e.target.closest("button.slot");
+      if (!slot) return;
+      const card = slot.closest(".day-card");
+      if (!card) return;
+      const date = card.getAttribute("data-date");
+      toggleAvailability(date, slot.getAttribute("data-slot"));
+    });
+
+    document.getElementById("openAllBtn").addEventListener("click", () => {
+      const week = getWeekDates();
+      week.forEach(date => {
+        availability[date] = { am: true, pm: true, eve: true };
+      });
+      saveJSON(availabilityKey, availability);
+      renderCalendar();
+    });
+
+    document.getElementById("blockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("blockDate").value;
+      const reason = document.getElementById("blockReason").value.trim();
+      const start = document.getElementById("blockStart").value;
+      const end = document.getElementById("blockEnd").value;
+      if (!date || !reason || !start || !end) return;
+
+      blocks.push({
+        id: `block-${Date.now()}`,
+        date,
+        reason,
+        start,
+        end
+      });
+      saveJSON(blockKey, blocks);
+      e.target.reset();
+      document.getElementById("blockDate").value = formatISO(new Date());
+      renderBlocks();
+      renderCalendar();
+    });
+
+    document.getElementById("blockList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action='remove-block']");
+      if (!btn) return;
+      const row = btn.closest(".block-item");
+      if (!row) return;
+      const id = row.getAttribute("data-id");
+      blocks = blocks.filter(b => b.id !== id);
+      saveJSON(blockKey, blocks);
+      renderBlocks();
+      renderCalendar();
+    });
+
+    document.getElementById("blockDate").value = formatISO(new Date());
+    renderAll();
+  </script>
+</body>
+</html>

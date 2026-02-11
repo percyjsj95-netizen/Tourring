@@ -1,0 +1,708 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 프로필 보기</title>
+  <style>
+    :root{
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --primary:#083D77;
+      --accent:#3DA5D9;
+      --soft:#E1F3FB;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 18px;
+      --ok:#0F766E;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 18px 70px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 6px 2px 20px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      color: var(--primary);
+      user-select:none;
+      text-decoration:none;
+    }
+    .logo-mark{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    .btn-link{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .hero{
+      background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display:grid;
+      grid-template-columns: 200px 1fr;
+      gap: 18px;
+      align-items:center;
+    }
+    .avatar{
+      position:relative;
+      width: 200px;
+      height: 200px;
+      border-radius: 20px;
+      overflow:hidden;
+      background:#e7f3fa;
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit: cover;
+      display:block;
+    }
+    .badge{
+      position:absolute;
+      left:12px;
+      bottom:12px;
+      background:#fff;
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .hero-info{
+      display:grid;
+      gap:12px;
+    }
+    .name-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .name-row h1{
+      margin:0;
+      font-size:26px;
+      letter-spacing:-.3px;
+    }
+    .rating{
+      font-weight:1000;
+      color: var(--primary);
+      font-size: 14px;
+      text-align:right;
+    }
+    .rating span{
+      display:block;
+      color: var(--muted);
+      font-weight:900;
+      font-size: 12px;
+      margin-top:2px;
+    }
+    .intro{
+      margin:0;
+      color: var(--muted);
+      font-weight:800;
+      line-height:1.6;
+    }
+    .category-line{
+      font-weight:900;
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .quick-list{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .chip{
+      border:1px solid var(--line);
+      background:#fff;
+      padding:8px 12px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      color: var(--primary);
+    }
+    .chip.soft{
+      background: var(--soft);
+      color: var(--text);
+    }
+
+    .content-grid{
+      margin-top: 16px;
+      display:grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+      display:grid;
+      gap:12px;
+    }
+    .card h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .card p{
+      margin:0;
+      color: var(--text);
+      line-height:1.7;
+      font-weight:800;
+    }
+    .list{
+      display:grid;
+      gap:8px;
+      margin:0;
+      padding-left:18px;
+      color: var(--text);
+      font-weight:900;
+    }
+    .meta-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:8px 12px;
+      font-size:13px;
+      color: var(--text);
+      font-weight:900;
+    }
+    .meta-grid .label{
+      color: var(--muted);
+      font-weight:900;
+      margin-right:6px;
+    }
+    .tag-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:6px;
+    }
+    .tag{
+      border:1px dashed var(--line);
+      padding:4px 8px;
+      border-radius: 999px;
+      font-size:11px;
+      font-weight:900;
+      color: var(--primary);
+      background:#fff;
+    }
+
+    .review{
+      border:1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background:#fff;
+      display:grid;
+      gap:6px;
+    }
+    .review-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      font-weight:900;
+      color: var(--primary);
+      font-size: 13px;
+    }
+    .review p{
+      color: var(--muted);
+      font-weight:800;
+    }
+
+    .side{
+      display:grid;
+      gap:12px;
+      position:sticky;
+      top: 16px;
+    }
+    .price{
+      font-weight:1000;
+      font-size: 20px;
+      color: var(--text);
+    }
+    .btn-row{
+      display:flex;
+      gap:8px;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight:900;
+      color: var(--primary);
+      font-size: 13px;
+      flex:1;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+
+    .summary-grid{
+      display:grid;
+      gap:8px;
+    }
+    .summary-item{
+      display:flex;
+      justify-content:space-between;
+      gap:12px;
+      font-weight:900;
+      font-size: 13px;
+    }
+    .summary-item span{
+      color: var(--muted);
+      font-weight:900;
+    }
+
+    .empty{
+      padding: 18px;
+      border:1px dashed var(--line);
+      border-radius: 16px;
+      color: var(--muted);
+      font-weight:900;
+      background:#fff;
+    }
+
+    @media (max-width: 980px){
+      .hero{grid-template-columns: 1fr;}
+      .avatar{width:100%; height: 240px;}
+      .content-grid{grid-template-columns: 1fr;}
+      .side{position:static;}
+    }
+    @media (max-width: 640px){
+      .name-row{flex-direction:column; align-items:flex-start;}
+      .meta-grid{grid-template-columns: 1fr;}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="btn-link" href="search.html">← 검색 결과</a>
+      <a class="logo" href="front.html" aria-label="Tourring logo">
+        <div class="logo-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </a>
+      <span></span>
+      <div class='lang-slot' data-lang-slot></div>
+</header>
+
+    <section class="hero" id="profileHero">
+      <div class="avatar">
+        <img id="profileAvatar" alt="프로필 사진" />
+        <div class="badge" id="profileType">전문 가이드</div>
+      </div>
+      <div class="hero-info">
+        <div class="name-row">
+          <h1 id="profileName">프로필</h1>
+          <div class="rating" id="profileRating">★ 0.0<span>리뷰 0개</span></div>
+        </div>
+        <div class="category-line" id="profileCategory">카테고리: -</div>
+        <p class="intro" id="profileIntro">프로필 소개가 표시됩니다.</p>
+        <div class="quick-list" id="profileQuick"></div>
+      </div>
+    </section>
+
+    <section class="content-grid" id="profileContent" style="display:none;">
+      <div class="left">
+        <article class="card">
+          <h2>소개</h2>
+          <p id="profileBio"></p>
+        </article>
+
+        <article class="card">
+          <h2>서비스 강점</h2>
+          <ul class="list" id="profileHighlights"></ul>
+        </article>
+
+        <article class="card">
+          <h2>진행 방식</h2>
+          <ul class="list" id="profileStyle"></ul>
+        </article>
+
+        <article class="card">
+          <h2>기본 안내</h2>
+          <div class="meta-grid" id="profileMeta"></div>
+          <div class="tag-row" id="profileTags"></div>
+        </article>
+
+        <article class="card">
+          <h2>리뷰</h2>
+          <div class="summary-item">
+            <strong id="reviewSummary">전체 리뷰</strong>
+            <span id="reviewNote">최근 6개월 기준</span>
+          </div>
+          <div id="reviewList"></div>
+        </article>
+      </div>
+
+      <aside class="side">
+        <div class="card">
+          <h2>예약 요약</h2>
+          <div class="price" id="profilePrice">₩0/시간</div>
+          <div class="summary-grid" id="reserveSummary"></div>
+          <div class="btn-row">
+            <a class="btn" id="messageLink" href="message.html">메시지</a>
+            <a class="btn primary" id="reserveLink" href="reservation.html">예약 요청</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>검색 조건</h2>
+          <div class="summary-grid" id="searchSummary"></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="empty" id="profileEmpty" style="display:none;">
+      해당 프로필을 찾지 못했습니다. 검색 결과 화면으로 돌아가 다시 선택해 주세요.
+    </div>
+  </div>
+
+  <script>
+    const TYPE_LABEL = {
+      guide: "전문 가이드",
+      helper: "로컬 헬퍼"
+    };
+
+    function labelFor(key){
+      return TYPE_LABEL[key] || TYPE_LABEL.guide;
+    }
+
+    function makeAvatar(name, c1, c2){
+      const initial = name ? name.trim().charAt(0) : "T";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="320">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#g)"/>
+          <circle cx="200" cy="130" r="58" fill="rgba(255,255,255,0.25)"/>
+          <rect x="110" y="200" width="180" height="90" rx="45" fill="rgba(255,255,255,0.25)"/>
+          <text x="200" y="160" font-size="56" fill="#fff" font-family="Noto Sans KR, Arial, sans-serif" text-anchor="middle" font-weight="900">${initial}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function getParam(key){
+      const url = new URL(window.location.href);
+      return url.searchParams.get(key);
+    }
+
+    function readJSON(key){
+      const raw = sessionStorage.getItem(key);
+      if (!raw) return null;
+      try{ return JSON.parse(raw); }catch{ return null; }
+    }
+
+    function getStoredProfile(){
+      const profile = readJSON("tourring_profile");
+      return profile && typeof profile === "object" ? profile : null;
+    }
+
+    function getCatalog(){
+      const list = readJSON("tourring_profiles_catalog");
+      return Array.isArray(list) ? list : [];
+    }
+
+    function normalizeProfile(raw){
+      if (!raw || typeof raw !== "object") return null;
+      const profile = { ...raw };
+      profile.id = Number(profile.id) || null;
+      profile.type = profile.type === "helper" ? "helper" : "guide";
+      profile.name = profile.name || "프로필";
+      profile.rating = typeof profile.rating === "number" ? profile.rating : Number(profile.rating) || 0;
+      profile.reviews = typeof profile.reviews === "number" ? profile.reviews : Number(profile.reviews) || 0;
+      profile.price = profile.price || "요금 협의";
+      profile.languages = Array.isArray(profile.languages) ? profile.languages : [];
+      profile.categories = Array.isArray(profile.categories) ? profile.categories : [];
+      profile.color = Array.isArray(profile.color) && profile.color.length >= 2 ? profile.color : ["#3DA5D9", "#083D77"];
+      profile.car = Boolean(profile.car);
+      return profile;
+    }
+
+    function makeReviews(profile, categoryLine, languageLine){
+      const base = profile.rating || 4.8;
+      const r1 = Math.min(5, Math.max(4.7, base));
+      const r2 = Math.min(5, Math.max(4.6, base - 0.2));
+      const isHelper = profile.type === "helper";
+      const texts = isHelper
+        ? [
+            `${categoryLine} 요청을 빠르게 처리해 주고 일정이 편해졌어요.`,
+            `${languageLine} 안내가 친절했고 현장 대응이 빨랐습니다.`
+          ]
+        : [
+            `${categoryLine} 설명이 알기 쉬웠고 동선이 매끄러웠어요.`,
+            "사진 포인트와 일정 조율이 좋아 만족했습니다."
+          ];
+
+      return [
+        { name: "Alex", rating: r1, date: "2026-01-20", text: texts[0] },
+        { name: "지민", rating: r2, date: "2026-01-06", text: texts[1] }
+      ];
+    }
+
+    function enrichProfile(raw){
+      const profile = normalizeProfile(raw);
+      if (!profile) return null;
+
+      const categories = profile.categories.length ? profile.categories : ["맞춤 일정"];
+      const categoryLine = categories.join(", ");
+      const languageLine = profile.languages.length ? profile.languages.join(", ") : "한국어";
+      const typeLabel = labelFor(profile.type);
+      const carLine = profile.car ? "차량 이동 가능" : "도보/대중교통 중심";
+
+      const experienceYears = Math.max(2, Math.min(12, Math.round((profile.reviews || 0) / 30) || 2));
+
+      return {
+        ...profile,
+        intro: profile.intro || `${categoryLine} 중심으로 현지 경험을 연결하는 ${typeLabel}입니다.`,
+        bio: profile.bio || `언어 ${languageLine} 안내가 가능하며 ${carLine} 일정으로 효율적인 동선을 제공합니다.`,
+        highlights: Array.isArray(profile.highlights) && profile.highlights.length ? profile.highlights : [
+          `${categoryLine} 카테고리 맞춤 코스 구성`,
+          `언어: ${languageLine} 안내`,
+          profile.car ? "차량 이동 지원으로 이동 효율 향상" : "도보/대중교통 이동 최적화"
+        ],
+        style: Array.isArray(profile.style) && profile.style.length ? profile.style : [
+          "사전 요청사항 확인 후 일정 제안",
+          "현장 상황에 맞춰 유연하게 진행",
+          "사진/맛집/쇼핑 포인트 추천"
+        ],
+        meta: profile.meta || {
+          experience: `${experienceYears}년 경력`,
+          response: "평균 15분 내 응답",
+          meeting: "도심 주요 장소",
+          availability: "09:00 - 21:00",
+          areas: "부산 전역"
+        },
+        tags: Array.isArray(profile.tags) && profile.tags.length ? profile.tags : Array.from(new Set([
+          ...categories,
+          profile.car ? "차량 이동" : "도보 중심",
+          "맞춤 일정"
+        ])),
+        reviewsSample: Array.isArray(profile.reviewsSample) && profile.reviewsSample.length
+          ? profile.reviewsSample
+          : makeReviews(profile, categoryLine, languageLine)
+      };
+    }
+
+    function renderProfile(profile){
+      const typeLabel = labelFor(profile.type);
+      const categories = profile.categories.length ? profile.categories.join(", ") : "미지정";
+      const languages = profile.languages;
+      const metaInfo = profile.meta || {};
+
+      const rating = profile.rating;
+      const reviewsCount = profile.reviews;
+      const displayName = profile.name;
+      const priceText = profile.price;
+
+      document.getElementById("profileType").textContent = typeLabel;
+      document.getElementById("profileName").textContent = displayName;
+      document.getElementById("profileRating").innerHTML = `★ ${rating.toFixed(1)}<span>리뷰 ${reviewsCount}개</span>`;
+      document.getElementById("profileIntro").textContent = profile.intro;
+      document.getElementById("profileAvatar").src = makeAvatar(displayName, profile.color[0], profile.color[1]);
+      document.getElementById("profileAvatar").alt = `프로필 사진 - ${displayName}`;
+      document.getElementById("profileCategory").textContent = `카테고리: ${categories}`;
+
+      const quick = [
+        { label: priceText, cls: "chip soft" },
+        { label: `카테고리: ${categories}`, cls: "chip" },
+        { label: `언어: ${languages.join(", ") || "미지정"}`, cls: "chip" },
+        { label: `차량: ${profile.car ? "있음" : "없음"}`, cls: "chip" },
+        { label: `활동 지역: ${metaInfo.areas || "미지정"}`, cls: "chip" }
+      ];
+      document.getElementById("profileQuick").innerHTML = quick
+        .map(i => `<span class="${i.cls}">${i.label}</span>`)
+        .join("");
+
+      document.getElementById("profileBio").textContent = profile.bio;
+      document.getElementById("profileHighlights").innerHTML = profile.highlights.map(h => `<li>${h}</li>`).join("");
+      document.getElementById("profileStyle").innerHTML = profile.style.map(s => `<li>${s}</li>`).join("");
+
+      const meta = [
+        { label: "경력", value: metaInfo.experience || "미지정" },
+        { label: "응답", value: metaInfo.response || "미지정" },
+        { label: "미팅", value: metaInfo.meeting || "미지정" },
+        { label: "가능 시간", value: metaInfo.availability || "미지정" }
+      ];
+      document.getElementById("profileMeta").innerHTML = meta
+        .map(i => `<div><span class="label">${i.label}</span>${i.value}</div>`)
+        .join("");
+
+      document.getElementById("profileTags").innerHTML = profile.tags.map(t => `<span class="tag">${t}</span>`).join("");
+
+      document.getElementById("profilePrice").textContent = priceText;
+
+      document.getElementById("reviewSummary").textContent = `전체 리뷰 ${reviewsCount}개`;
+      document.getElementById("reviewList").innerHTML = profile.reviewsSample.map(r => `
+        <div class="review">
+          <div class="review-head">
+            <span>${r.name}</span>
+            <span>★ ${r.rating.toFixed(1)} · ${r.date}</span>
+          </div>
+          <p>${r.text}</p>
+        </div>
+      `).join("");
+
+      const reserve = [
+        { label: "서비스", value: typeLabel },
+        { label: "카테고리", value: categories },
+        { label: "응답 속도", value: metaInfo.response || "미지정" }
+      ];
+      document.getElementById("reserveSummary").innerHTML = reserve
+        .map(i => `<div class="summary-item"><strong>${i.label}</strong><span>${i.value}</span></div>`)
+        .join("");
+
+      const messageLink = document.getElementById("messageLink");
+      const reserveLink = document.getElementById("reserveLink");
+      if (messageLink) {
+        if (profile.id) {
+          messageLink.href = `message.html?id=${profile.id}`;
+        }
+        messageLink.addEventListener("click", () => {
+          sessionStorage.setItem("tourring_profile", JSON.stringify(profile));
+        }, { once: true });
+      }
+      if (reserveLink) {
+        if (profile.id) {
+          reserveLink.href = `reservation.html?id=${profile.id}`;
+        }
+        reserveLink.addEventListener("click", () => {
+          sessionStorage.setItem("tourring_profile", JSON.stringify(profile));
+        }, { once: true });
+      }
+
+      document.title = `Tourring | ${displayName} 프로필`;
+    }
+
+    function renderSearchSummary(){
+      const raw = sessionStorage.getItem("tourring_search");
+      const context = readJSON("tourring_profile_context") || {};
+      let payload = {};
+      try{ payload = raw ? JSON.parse(raw) : {}; }catch{ payload = {}; }
+
+      const serviceLabel = context.serviceLabel || payload.service || "미선택";
+      const themeLabel = context.theme || payload.theme || "전체";
+
+      const items = [
+        { label: "서비스", value: serviceLabel },
+        { label: "카테고리", value: themeLabel },
+        { label: "날짜", value: payload.date || "미선택" },
+        { label: "시간", value: payload.timeRange || "미선택" },
+        { label: "도시", value: payload.city || "미선택" },
+        { label: "주소", value: payload.address || "미선택" }
+      ];
+
+      document.getElementById("searchSummary").innerHTML = items
+        .map(i => `<div class="summary-item"><strong>${i.label}</strong><span>${i.value}</span></div>`)
+        .join("");
+    }
+
+    function findProfile(){
+      const idRaw = getParam("id");
+      const id = idRaw ? Number(idRaw) : null;
+
+      const storedProfile = getStoredProfile();
+      if (storedProfile && (!id || storedProfile.id === id)) {
+        return storedProfile;
+      }
+
+      if (id) {
+        const catalog = getCatalog();
+        const found = catalog.find(p => p.id === id);
+        if (found) return found;
+      }
+
+      return storedProfile || null;
+    }
+
+    function init(){
+      const rawProfile = findProfile();
+      const profile = enrichProfile(rawProfile);
+
+      if (!profile) {
+        document.getElementById("profileHero").style.display = "none";
+        document.getElementById("profileEmpty").style.display = "block";
+        return;
+      }
+
+      document.getElementById("profileContent").style.display = "grid";
+      renderProfile(profile);
+      renderSearchSummary();
+    }
+
+    init();
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+

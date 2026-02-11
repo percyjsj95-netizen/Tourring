@@ -1,0 +1,797 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 메시지</title>
+  <style>
+    :root{
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --primary:#083D77;
+      --accent:#3DA5D9;
+      --soft:#E1F3FB;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 18px;
+      --ok:#0F766E;
+      --warn:#B45309;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 18px 70px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 6px 2px 20px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      color: var(--primary);
+      user-select:none;
+      text-decoration:none;
+    }
+    .logo-mark{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    .btn-link{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .messenger{
+      display:grid;
+      grid-template-columns: 320px 1fr;
+      gap: 14px;
+      align-items: stretch;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 16px;
+    }
+
+    .side-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:12px;
+    }
+    .side-head h1{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .badge{
+      border:1px solid var(--line);
+      background: var(--soft);
+      padding:4px 10px;
+      border-radius: 999px;
+      font-weight:900;
+      font-size:12px;
+      color: var(--primary);
+    }
+    .search{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 8px 10px;
+      background:#fff;
+      margin-bottom:12px;
+    }
+    .search input{
+      border:none;
+      outline:none;
+      width:100%;
+      font-weight:700;
+      color: var(--text);
+      font-size: 13px;
+      background:transparent;
+    }
+
+    .thread-list{
+      display:grid;
+      gap:8px;
+      max-height: calc(100vh - 230px);
+      overflow:auto;
+      padding-right:4px;
+    }
+    .thread{
+      display:grid;
+      grid-template-columns: 46px 1fr;
+      gap:10px;
+      padding:10px;
+      border:1px solid transparent;
+      border-radius: 14px;
+      cursor:pointer;
+      transition: border-color .12s ease, transform .12s ease;
+    }
+    .thread:hover{border-color: var(--line); transform: translateY(-1px)}
+    .thread.active{border-color: var(--primary); background: rgba(8,61,119,.05)}
+    .thread-avatar{
+      width:46px;height:46px;border-radius:14px;overflow:hidden;background:#e7f3fa;border:1px solid var(--line);
+    }
+    .thread-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .thread-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:8px;
+      font-weight:900;
+      font-size:13px;
+    }
+    .thread-time{color: var(--muted); font-weight:800; font-size:11px}
+    .thread-preview{
+      margin-top:4px;
+      color: var(--muted);
+      font-weight:800;
+      font-size:12px;
+      line-height:1.4;
+    }
+    .thread-meta{
+      display:flex;
+      align-items:center;
+      gap:6px;
+      margin-top:6px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      border:1px solid var(--line);
+      padding:4px 8px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:900;
+      color: var(--primary);
+      background:#fff;
+    }
+    .unread{
+      background: var(--primary);
+      color:#fff;
+      border-radius:999px;
+      padding:2px 6px;
+      font-size:10px;
+      font-weight:900;
+    }
+
+    .chat{
+      display:grid;
+      grid-template-rows: auto 1fr auto;
+      min-height: 620px;
+      padding: 0;
+      overflow:hidden;
+    }
+    .chat-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 16px;
+      border-bottom:1px solid var(--line);
+      background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
+    }
+    .chat-user{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .chat-avatar{
+      width:54px;height:54px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#e7f3fa;
+    }
+    .chat-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .chat-info{
+      display:grid;
+      gap:4px;
+    }
+    .chat-name{
+      font-weight:1000;
+      font-size:16px;
+      letter-spacing:-.2px;
+    }
+    .chat-meta{
+      color: var(--muted);
+      font-weight:800;
+      font-size:12px;
+    }
+    .status{
+      color: var(--ok);
+      font-weight:900;
+      font-size:12px;
+    }
+    .chat-actions{
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 12px;
+      padding: 10px 12px;
+      cursor:pointer;
+      font-weight:900;
+      color: var(--primary);
+      font-size: 12px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+    }
+    .btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+
+    .chat-body{
+      padding: 18px;
+      background: #f9fdff;
+      display:grid;
+      gap:14px;
+      overflow:auto;
+    }
+    .day-line{
+      text-align:center;
+      color: var(--muted);
+      font-weight:900;
+      font-size:12px;
+      margin: 4px 0;
+    }
+    .bubble-row{
+      display:flex;
+      align-items:flex-end;
+      gap:8px;
+    }
+    .bubble-row.me{justify-content:flex-end}
+    .bubble{
+      max-width: 62%;
+      padding: 12px 14px;
+      border-radius: 16px;
+      font-weight:800;
+      font-size:13px;
+      line-height:1.6;
+      background:#fff;
+      border:1px solid var(--line);
+    }
+    .bubble.me{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .bubble-time{
+      font-size:11px;
+      color: var(--muted);
+      font-weight:800;
+    }
+
+    .chat-compose{
+      border-top:1px solid var(--line);
+      padding: 14px 16px 16px;
+      display:grid;
+      gap:10px;
+      background:#fff;
+    }
+    .quick-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+    }
+    .quick{
+      border:1px solid var(--line);
+      background: var(--soft);
+      padding:6px 10px;
+      border-radius: 999px;
+      font-weight:900;
+      font-size:12px;
+      color: var(--text);
+      cursor:pointer;
+    }
+    .compose-row{
+      display:flex;
+      gap:8px;
+      align-items:flex-end;
+    }
+    .compose-row textarea{
+      flex:1;
+      resize:none;
+      border:1px solid var(--line);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-weight:800;
+      font-size:13px;
+      min-height: 52px;
+    }
+
+    .empty-chat{
+      padding: 20px;
+      text-align:center;
+      color: var(--muted);
+      font-weight:900;
+    }
+
+    @media (max-width: 980px){
+      .messenger{grid-template-columns: 1fr;}
+      .thread-list{max-height: 240px;}
+      .chat{min-height: 560px;}
+    }
+    @media (max-width: 640px){
+      .chat-head{flex-direction:column; align-items:flex-start;}
+      .chat-actions{width:100%; justify-content:flex-start; flex-wrap:wrap;}
+      .bubble{max-width: 86%;}
+      .compose-row{flex-direction:column; align-items:stretch;}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="btn-link" id="backToProfile" href="profile.html">← 프로필 보기</a>
+      <a class="logo" href="front.html" aria-label="Tourring logo">
+        <div class="logo-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </a>
+      <span></span>
+      <div class='lang-slot' data-lang-slot></div>
+</header>
+
+    <section class="messenger">
+      <aside class="card">
+        <div class="side-head">
+          <h1>메시지</h1>
+          <span class="badge" id="threadCount">진행중 0</span>
+        </div>
+        <label class="search">
+          <span>🔎</span>
+          <input id="threadSearch" type="text" placeholder="이름, 카테고리 검색" />
+        </label>
+        <div class="thread-list" id="threadList"></div>
+      </aside>
+
+      <div class="card chat">
+        <div class="chat-head">
+          <div class="chat-user">
+            <div class="chat-avatar"><img id="chatAvatar" alt="" /></div>
+            <div class="chat-info">
+              <div class="chat-name" id="chatName">대화를 선택해 주세요</div>
+              <div class="chat-meta" id="chatMeta">프로필을 클릭하면 상세 메시지가 표시됩니다.</div>
+              <div class="status" id="chatStatus"></div>
+            </div>
+          </div>
+          <div class="chat-actions">
+            <a class="btn" id="profileLink" href="profile.html">프로필</a>
+            <a class="btn primary" id="reserveLink" href="reservation.html">예약 요청</a>
+          </div>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+          <div class="empty-chat">왼쪽에서 대화를 선택하세요.</div>
+        </div>
+
+        <div class="chat-compose">
+          <div class="quick-row" id="quickRow"></div>
+          <div class="compose-row">
+            <textarea id="messageInput" placeholder="메시지를 입력하세요"></textarea>
+            <button class="btn primary" id="sendBtn" type="button">보내기</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const profiles = [
+      {
+        id: 1,
+        type: "guide",
+        name: "김서연",
+        rating: 4.9,
+        reviews: 182,
+        price: "₩15,000/시간",
+        languages: ["한국어", "English"],
+        car: true,
+        categories: ["역사", "자연"],
+        color: ["#0ea5e9", "#1e3a8a"],
+        meta: { response: "평균 10분 내 응답", areas: "부산 전역" }
+      },
+      {
+        id: 2,
+        type: "guide",
+        name: "박민호",
+        rating: 4.8,
+        reviews: 97,
+        price: "₩14,000/시간",
+        languages: ["한국어", "日本語"],
+        car: false,
+        categories: ["미술", "뷰티"],
+        color: ["#22c55e", "#0f766e"],
+        meta: { response: "평균 15분 내 응답", areas: "부산 서부" }
+      },
+      {
+        id: 3,
+        type: "guide",
+        name: "이수진",
+        rating: 5.0,
+        reviews: 64,
+        price: "₩15,000/시간",
+        languages: ["한국어", "English", "中文"],
+        car: true,
+        categories: ["액티비티", "자연"],
+        color: ["#f97316", "#b45309"],
+        meta: { response: "평균 8분 내 응답", areas: "부산 동부" }
+      },
+      {
+        id: 4,
+        type: "guide",
+        name: "정호진",
+        rating: 4.7,
+        reviews: 210,
+        price: "₩13,000/시간",
+        languages: ["한국어"],
+        car: true,
+        categories: ["역사", "뷰티"],
+        color: ["#3b82f6", "#1e40af"],
+        meta: { response: "평균 12분 내 응답", areas: "부산 중심" }
+      },
+      {
+        id: 5,
+        type: "helper",
+        name: "윤하늘",
+        rating: 4.9,
+        reviews: 143,
+        price: "₩12,000/시간",
+        languages: ["한국어", "English"],
+        car: false,
+        categories: ["웨이팅", "촬영"],
+        color: ["#ec4899", "#9d174d"],
+        meta: { response: "평균 7분 내 응답", areas: "부산 동부" }
+      },
+      {
+        id: 6,
+        type: "helper",
+        name: "최지우",
+        rating: 4.8,
+        reviews: 88,
+        price: "₩13,000/시간",
+        languages: ["한국어", "中文"],
+        car: true,
+        categories: ["쇼핑", "계획"],
+        color: ["#14b8a6", "#0f766e"],
+        meta: { response: "평균 20분 내 응답", areas: "부산 전역" }
+      },
+      {
+        id: 7,
+        type: "helper",
+        name: "한유나",
+        rating: 5.0,
+        reviews: 56,
+        price: "₩14,000/시간",
+        languages: ["한국어", "English", "日本語"],
+        car: true,
+        categories: ["세이프 엔젤", "웨이팅"],
+        color: ["#f59e0b", "#b45309"],
+        meta: { response: "평균 9분 내 응답", areas: "부산 전역" }
+      },
+      {
+        id: 8,
+        type: "helper",
+        name: "조현우",
+        rating: 4.7,
+        reviews: 120,
+        price: "₩11,000/시간",
+        languages: ["한국어"],
+        car: false,
+        categories: ["촬영", "쇼핑"],
+        color: ["#38bdf8", "#1d4ed8"],
+        meta: { response: "평균 11분 내 응답", areas: "부산 중심" }
+      }
+    ];
+
+    const THREAD_SEED = [
+      { id: 1, last: "이번 주 토요일 오전 가능해요.", time: "09:12", unread: 2 },
+      { id: 5, last: "대기 시간 줄이려면 11시 전 추천!", time: "어제", unread: 0 },
+      { id: 3, last: "날씨에 맞춰 액티비티 변경 가능해요.", time: "01/20", unread: 1 },
+      { id: 7, last: "안전 동선 체크 완료했습니다.", time: "01/18", unread: 0 }
+    ];
+
+    const MESSAGE_SEEDS = {
+      guide: [
+        { role: "other", text: "안녕하세요! 일정 공유해주시면 코스를 맞춤 제안드릴게요.", time: "09:12" },
+        { role: "me", text: "2/1(토) 오전 10시부터 4시간 가능할까요?", time: "09:14" },
+        { role: "other", text: "가능합니다. 관심 카테고리와 출발 위치 알려주세요.", time: "09:16" },
+        { role: "me", text: "역사 + 자연 섞어서 부탁드려요. 출발은 부산역입니다.", time: "09:17" }
+      ],
+      helper: [
+        { role: "other", text: "안녕하세요! 필요한 도움 범위 알려주시면 바로 준비할게요.", time: "10:03" },
+        { role: "me", text: "촬영 + 쇼핑 동선 중심으로 3시간 요청드려요.", time: "10:04" },
+        { role: "other", text: "네, 동선표 공유드리고 포인트 5곳 정리해둘게요.", time: "10:06" },
+        { role: "me", text: "좋아요. 시작 위치는 서면입니다.", time: "10:07" }
+      ]
+    };
+
+    const QUICK_SUGGEST = [
+      "가능 일정 보내주세요",
+      "예상 소요 시간 알려주세요",
+      "코스/동선 제안 부탁드려요",
+      "예산 범위 공유드릴게요"
+    ];
+
+    function makeAvatar(name, c1, c2){
+      const initial = name ? name.trim().charAt(0) : "T";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="320">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#g)"/>
+          <circle cx="200" cy="130" r="58" fill="rgba(255,255,255,0.25)"/>
+          <rect x="110" y="200" width="180" height="90" rx="45" fill="rgba(255,255,255,0.25)"/>
+          <text x="200" y="160" font-size="56" fill="#fff" font-family="Noto Sans KR, Arial, sans-serif" text-anchor="middle" font-weight="900">${initial}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function getParam(key){
+      const url = new URL(window.location.href);
+      return url.searchParams.get(key);
+    }
+
+    function getStoredProfile(){
+      const raw = sessionStorage.getItem("tourring_profile");
+      if (!raw) return null;
+      try{ return JSON.parse(raw); }catch{ return null; }
+    }
+
+    function formatTime(){
+      const now = new Date();
+      return now.toLocaleTimeString("ko-KR", { hour: "2-digit", minute: "2-digit", hour12: false });
+    }
+
+    function buildThreadData(){
+      const threads = THREAD_SEED.map(item => {
+        const profile = profiles.find(p => p.id === item.id);
+        if (!profile) return null;
+        return {
+          ...item,
+          profile
+        };
+      }).filter(Boolean);
+
+      const stored = getStoredProfile();
+      if (stored && !threads.some(t => t.id === stored.id)) {
+        threads.unshift({
+          id: stored.id,
+          last: "대화가 준비되었습니다.",
+          time: "방금",
+          unread: 0,
+          profile: stored
+        });
+      }
+      return threads;
+    }
+
+    function renderThreadList(list, activeId){
+      const wrap = document.getElementById("threadList");
+      if (!list.length) {
+        wrap.innerHTML = `<div class="empty-chat">대화가 없습니다.</div>`;
+        return;
+      }
+      wrap.innerHTML = list.map(t => {
+        const avatar = makeAvatar(t.profile.name, t.profile.color?.[0] || "#3DA5D9", t.profile.color?.[1] || "#083D77");
+        const serviceLabel = t.profile.type === "guide" ? "전문 가이드" : "로컬 헬퍼";
+        const pill = t.profile.categories?.[0] || "카테고리";
+        return `
+          <div class="thread ${t.id === activeId ? "active" : ""}" data-id="${t.id}">
+            <div class="thread-avatar"><img src="${avatar}" alt=""/></div>
+            <div>
+              <div class="thread-head">
+                <span>${t.profile.name}</span>
+                <span class="thread-time">${t.time}</span>
+              </div>
+              <div class="thread-preview">${t.last}</div>
+              <div class="thread-meta">
+                <span class="pill">${serviceLabel}</span>
+                <span class="pill">${pill}</span>
+                ${t.unread ? `<span class="unread">${t.unread}</span>` : ""}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderQuick(){
+      const wrap = document.getElementById("quickRow");
+      wrap.innerHTML = QUICK_SUGGEST.map(q => `<button class="quick" type="button">${q}</button>`).join("");
+    }
+
+    function renderChat(profile){
+      const name = document.getElementById("chatName");
+      const meta = document.getElementById("chatMeta");
+      const status = document.getElementById("chatStatus");
+      const avatar = document.getElementById("chatAvatar");
+      const body = document.getElementById("chatBody");
+      const profileLink = document.getElementById("profileLink");
+      const backLink = document.getElementById("backToProfile");
+      const reserveLink = document.getElementById("reserveLink");
+
+      if (!profile) {
+        name.textContent = "대화를 선택해 주세요";
+        meta.textContent = "프로필을 클릭하면 상세 메시지가 표시됩니다.";
+        status.textContent = "";
+        avatar.removeAttribute("src");
+        avatar.alt = "";
+        body.innerHTML = `<div class="empty-chat">왼쪽에서 대화를 선택하세요.</div>`;
+        profileLink.href = "profile.html";
+        backLink.href = "profile.html";
+        reserveLink.href = "reservation.html";
+        return;
+      }
+
+      const serviceLabel = profile.type === "guide" ? "전문 가이드" : "로컬 헬퍼";
+      const languageLine = Array.isArray(profile.languages) ? profile.languages.join(", ") : "언어 미정";
+      name.textContent = profile.name;
+      meta.textContent = `${serviceLabel} · ${languageLine} · ${profile.price || "요금 협의"}`;
+      status.textContent = profile.meta?.response || "응답 시간 확인 중";
+      avatar.src = makeAvatar(profile.name, profile.color?.[0] || "#3DA5D9", profile.color?.[1] || "#083D77");
+      avatar.alt = `${profile.name} 프로필`;
+
+      if (profile.id) {
+        const profileHref = `profile.html?id=${profile.id}`;
+        profileLink.href = profileHref;
+        backLink.href = profileHref;
+        reserveLink.href = `reservation.html?id=${profile.id}`;
+      }
+
+      const messages = MESSAGE_SEEDS[profile.type] || MESSAGE_SEEDS.guide;
+      const today = new Date().toLocaleDateString("ko-KR", { year: "numeric", month: "long", day: "numeric" });
+      body.innerHTML = `
+        <div class="day-line">${today}</div>
+        ${messages.map(msg => {
+          const bubbleClass = msg.role === "me" ? "bubble me" : "bubble";
+          const rowClass = msg.role === "me" ? "bubble-row me" : "bubble-row";
+          return `
+            <div class="${rowClass}">
+              <div class="${bubbleClass}">${msg.text}</div>
+              <div class="bubble-time">${msg.time}</div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function setActiveProfile(profile){
+      renderChat(profile);
+      if (profile) {
+        sessionStorage.setItem("tourring_profile", JSON.stringify(profile));
+      }
+    }
+
+    function init(){
+      const rawId = getParam("id");
+      const activeId = rawId ? Number(rawId) : null;
+      const stored = getStoredProfile();
+      const threads = buildThreadData();
+      const activeProfile = profiles.find(p => p.id === activeId) || stored || (threads[0] ? threads[0].profile : null);
+      const normalizedId = activeProfile?.id || activeId || null;
+
+      renderThreadList(threads, normalizedId);
+      document.getElementById("threadCount").textContent = `진행중 ${threads.length}`;
+      renderQuick();
+      setActiveProfile(activeProfile);
+
+      document.getElementById("threadList").addEventListener("click", (e) => {
+        const item = e.target.closest(".thread");
+        if (!item) return;
+        const id = Number(item.getAttribute("data-id"));
+        const profile = profiles.find(p => p.id === id) || stored;
+        if (!profile) return;
+        document.querySelectorAll(".thread").forEach(t => t.classList.remove("active"));
+        item.classList.add("active");
+        history.replaceState(null, "", `message.html?id=${id}`);
+        setActiveProfile(profile);
+      });
+
+      document.getElementById("threadSearch").addEventListener("input", (e) => {
+        const keyword = e.target.value.trim().toLowerCase();
+        const filtered = threads.filter(t => {
+          const hay = `${t.profile.name} ${t.profile.categories?.join(" ") || ""}`.toLowerCase();
+          return hay.includes(keyword);
+        });
+        renderThreadList(filtered, normalizedId);
+      });
+
+      document.getElementById("quickRow").addEventListener("click", (e) => {
+        const btn = e.target.closest(".quick");
+        if (!btn) return;
+        const input = document.getElementById("messageInput");
+        input.value = btn.textContent;
+        input.focus();
+      });
+
+      const sendBtn = document.getElementById("sendBtn");
+      const input = document.getElementById("messageInput");
+      const body = document.getElementById("chatBody");
+
+      const sendMessage = () => {
+        const text = input.value.trim();
+        if (!text) return;
+        const time = formatTime();
+        const row = document.createElement("div");
+        row.className = "bubble-row me";
+        row.innerHTML = `
+          <div class="bubble me">${text}</div>
+          <div class="bubble-time">${time}</div>
+        `;
+        body.appendChild(row);
+        input.value = "";
+        body.scrollTop = body.scrollHeight;
+      };
+
+      sendBtn.addEventListener("click", sendMessage);
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMessage();
+        }
+      });
+    }
+
+    init();
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+

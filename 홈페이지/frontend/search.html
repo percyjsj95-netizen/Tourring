@@ -1,0 +1,622 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 검색 결과</title>
+  <style>
+    :root{
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --primary:#083D77;
+      --accent:#3DA5D9;
+      --soft:#E1F3FB;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .wrap{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 18px 18px 70px;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding: 6px 2px 20px;
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:900;
+      color: var(--primary);
+      user-select:none;
+      text-decoration:none;
+    }
+    .logo-mark{
+      width:34px;height:34px;border-radius:12px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:900;
+      box-shadow: var(--shadow);
+    }
+    .btn-link{
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      padding: 10px 14px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+    }
+
+    .summary{
+      background: linear-gradient(180deg, #ffffff 0%, var(--soft) 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      display:grid;
+      gap:16px;
+    }
+    .summary h1{
+      margin:0;
+      font-size:24px;
+      letter-spacing:-.3px;
+    }
+    .summary p{
+      margin:6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .summary-grid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .mini-card{
+      border:1px solid var(--line);
+      background:#fff;
+      border-radius: 14px;
+      padding: 10px 12px;
+      display:grid;
+      gap:6px;
+      min-height: 64px;
+    }
+    .mini-label{
+      font-size: 11px;
+      color: var(--muted);
+      font-weight:900;
+    }
+    .mini-value{
+      font-size: 14px;
+      font-weight:900;
+    }
+
+    .results-head{
+      margin-top: 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .results-head h2{
+      margin:0;
+      font-size:18px;
+      letter-spacing:-.2px;
+    }
+    .count{
+      color: var(--muted);
+      font-weight:900;
+      font-size: 13px;
+    }
+
+    .grid{
+      margin-top: 12px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .card{
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: 16px;
+      overflow:hidden;
+      box-shadow: var(--shadow);
+      display:grid;
+      grid-template-rows: auto 1fr;
+    }
+    .card-media{
+      position:relative;
+      background: #e7f3fa;
+    }
+    .card-media img{
+      width:100%;
+      height: 180px;
+      object-fit: cover;
+      display:block;
+    }
+    .badge{
+      position:absolute;
+      left:10px;
+      bottom:10px;
+      background:#fff;
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:900;
+      font-size:12px;
+      color: var(--primary);
+      box-shadow: var(--shadow);
+    }
+    .card-body{
+      padding: 12px;
+      display:grid;
+      gap:10px;
+    }
+    .card-head{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .card-head h3{
+      margin:0;
+      font-size:16px;
+      letter-spacing:-.2px;
+    }
+    .rating{
+      font-weight:1000;
+      color: var(--primary);
+      font-size: 13px;
+      text-align:right;
+    }
+    .rating span{
+      display:block;
+      color: var(--muted);
+      font-weight:900;
+      font-size: 11px;
+      margin-top:2px;
+    }
+    .meta-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      align-items:center;
+    }
+    .price{
+      font-weight:1000;
+      color: var(--text);
+      background: var(--soft);
+      padding:6px 10px;
+      border-radius: 999px;
+      border:1px solid var(--line);
+      font-size: 12px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:900;
+      color: var(--muted);
+      background:#fff;
+    }
+    .meta-grid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:6px 10px;
+      font-size:12px;
+      color: var(--text);
+      font-weight:900;
+    }
+    .meta-grid .label{
+      color: var(--muted);
+      font-weight:900;
+      margin-right:6px;
+    }
+    .icon-actions{
+      display:flex;
+      gap:8px;
+    }
+    .icon-btn{
+      flex:1;
+      border:1px solid var(--line);
+      background:#fff;
+      color: var(--primary);
+      border-radius: 12px;
+      padding: 8px 10px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:12px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:6px;
+      text-decoration:none;
+    }
+    .icon-btn.primary{
+      background: var(--primary);
+      color:#fff;
+      border-color: var(--primary);
+    }
+    .icon-btn svg{
+      width:16px;
+      height:16px;
+      flex:0 0 16px;
+    }
+    .empty{
+      margin-top: 16px;
+      border:1px dashed var(--line);
+      background:#fff;
+      border-radius: 16px;
+      padding: 18px;
+      color: var(--muted);
+      font-weight:900;
+    }
+
+    @media (max-width: 980px){
+      .summary-grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+      .grid{grid-template-columns: repeat(2, minmax(0, 1fr));}
+    }
+    @media (max-width: 640px){
+      .grid{grid-template-columns: 1fr;}
+      .summary-grid{grid-template-columns: 1fr;}
+      .card-media img{height: 160px;}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="btn-link" href="front.html">← 검색 다시하기</a>
+      <a class="logo" href="front.html" aria-label="Tourring logo">
+        <div class="logo-mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </a>
+      <span></span>
+      <div class='lang-slot' data-lang-slot></div>
+</header>
+
+    <section class="summary">
+      <div>
+        <h1>검색 결과</h1>
+        <p id="summaryLine">선택한 조건을 바탕으로 프로필을 추천합니다.</p>
+      </div>
+      <div class="summary-grid" id="summaryGrid"></div>
+    </section>
+
+    <div class="results-head">
+      <h2 id="resultsTitle">프로필</h2>
+      <div class="count" id="resultsCount"></div>
+    </div>
+
+    <section class="grid" id="resultsGrid"></section>
+    <div class="empty" id="emptyState" style="display:none;">선택한 카테고리에 맞는 프로필이 없습니다.</div>
+  </div>
+
+  <script>
+    const GUIDE_CATEGORIES = ["역사", "미술", "액티비티", "뷰티", "자연"];
+    const HELPER_CATEGORIES = ["웨이팅", "촬영", "쇼핑", "세이프 엔젤", "계획"];
+
+    const PROFILES = [
+      {
+        id: 1,
+        type: "guide",
+        name: "김서연",
+        rating: 4.9,
+        reviews: 182,
+        price: "₩9,500/시간",
+        languages: ["한국어", "English"],
+        car: true,
+        categories: ["역사", "자연"],
+        color: ["#0ea5e9", "#1e3a8a"]
+      },
+      {
+        id: 2,
+        type: "guide",
+        name: "박민호",
+        rating: 4.8,
+        reviews: 97,
+        price: "₩10,500/시간",
+        languages: ["한국어", "日本語"],
+        car: false,
+        categories: ["미술", "뷰티"],
+        color: ["#22c55e", "#0f766e"]
+      },
+      {
+        id: 3,
+        type: "guide",
+        name: "이수진",
+        rating: 5.0,
+        reviews: 64,
+        price: "₩11,500/시간",
+        languages: ["한국어", "English", "中文"],
+        car: true,
+        categories: ["액티비티", "자연"],
+        color: ["#f97316", "#b45309"]
+      },
+      {
+        id: 4,
+        type: "guide",
+        name: "정호진",
+        rating: 4.7,
+        reviews: 210,
+        price: "₩12,500/시간",
+        languages: ["한국어"],
+        car: true,
+        categories: ["역사", "뷰티"],
+        color: ["#3b82f6", "#1e40af"]
+      },
+      {
+        id: 5,
+        type: "helper",
+        name: "윤하늘",
+        rating: 4.9,
+        reviews: 143,
+        price: "₩13,500/시간",
+        languages: ["한국어", "English"],
+        car: false,
+        categories: ["웨이팅", "촬영"],
+        color: ["#ec4899", "#9d174d"]
+      },
+      {
+        id: 6,
+        type: "helper",
+        name: "최지우",
+        rating: 4.8,
+        reviews: 88,
+        price: "₩14,500/시간",
+        languages: ["한국어", "中文"],
+        car: true,
+        categories: ["쇼핑", "계획"],
+        color: ["#14b8a6", "#0f766e"]
+      },
+      {
+        id: 7,
+        type: "helper",
+        name: "한유나",
+        rating: 5.0,
+        reviews: 56,
+        price: "₩11,500/시간",
+        languages: ["한국어", "English", "日本語"],
+        car: true,
+        categories: ["세이프 엔젤", "웨이팅"],
+        color: ["#f59e0b", "#b45309"]
+      },
+      {
+        id: 8,
+        type: "helper",
+        name: "조현우",
+        rating: 4.7,
+        reviews: 120,
+        price: "₩10,500/시간",
+        languages: ["한국어"],
+        car: false,
+        categories: ["촬영", "쇼핑"],
+        color: ["#38bdf8", "#1d4ed8"]
+      },
+      {
+        id: 9,
+        type: "helper",
+        name: "장민혁",
+        rating: 5.0,
+        reviews: 100,
+        price: "₩15,000/시간",
+        languages: ["한국어", "영어", "중국어"],
+        car: true,
+        categories: ["웨이팅", "촬영", "쇼핑", "세이프 엔젤", "계획"],
+        color: ["#06b6d4", "#0e7490"]
+      }
+    ];
+
+    function makeAvatar(name, c1, c2){
+      const initial = name ? name.trim().charAt(0) : "T";
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="400" height="320">
+          <defs>
+            <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+              <stop offset="0%" stop-color="${c1}"/>
+              <stop offset="100%" stop-color="${c2}"/>
+            </linearGradient>
+          </defs>
+          <rect width="400" height="320" fill="url(#g)"/>
+          <circle cx="200" cy="130" r="58" fill="rgba(255,255,255,0.25)"/>
+          <rect x="110" y="200" width="180" height="90" rx="45" fill="rgba(255,255,255,0.25)"/>
+          <text x="200" y="160" font-size="56" fill="#fff" font-family="Noto Sans KR, Arial, sans-serif" text-anchor="middle" font-weight="900">${initial}</text>
+        </svg>
+      `;
+      return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
+    }
+
+    function labelForType(type){
+      return type === "helper" ? "로컬 헬퍼" : "전문 가이드";
+    }
+
+    function keyFromService(raw){
+      if (!raw) return "all";
+      const t = String(raw).trim();
+      if (t.includes("헬퍼")) return "helper";
+      if (t.includes("가이드")) return "guide";
+      return "all";
+    }
+
+    function categoryList(key){
+      if (key === "guide") return GUIDE_CATEGORIES;
+      if (key === "helper") return HELPER_CATEGORIES;
+      return [];
+    }
+
+    function labelForKey(key){
+      if (key === "guide") return "전문 가이드";
+      if (key === "helper") return "로컬 헬퍼";
+      return "전체";
+    }
+
+    function renderSummary(payload, key, theme){
+      const grid = document.getElementById("summaryGrid");
+      const items = [
+        { label: "서비스", value: labelForKey(key) },
+        { label: "카테고리", value: theme || "전체" },
+        { label: "날짜", value: payload.date || "미선택" },
+        { label: "시간", value: payload.timeRange || "미선택" },
+        { label: "도시", value: payload.city || "미선택" },
+        { label: "주소", value: payload.address || "미선택" }
+      ];
+
+      grid.innerHTML = items.map(i => `
+        <div class="mini-card">
+          <div class="mini-label">${i.label}</div>
+          <div class="mini-value">${i.value}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderResults(list, key, theme){
+      const grid = document.getElementById("resultsGrid");
+      const empty = document.getElementById("emptyState");
+      const title = document.getElementById("resultsTitle");
+      const count = document.getElementById("resultsCount");
+
+      title.textContent = `${labelForKey(key)} 프로필`;
+      count.textContent = `총 ${list.length}명`;
+
+      if (!list.length){
+        grid.innerHTML = "";
+        empty.style.display = "block";
+        return;
+      }
+
+      empty.style.display = "none";
+      grid.innerHTML = list.map(p => {
+        const avatar = makeAvatar(p.name, p.color[0], p.color[1]);
+        const badgeLabel = key === "all" ? labelForType(p.type) : labelForKey(key);
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img src="${avatar}" alt="프로필 사진 - ${p.name}">
+              <div class="badge">${badgeLabel}</div>
+            </div>
+            <div class="card-body">
+              <div class="card-head">
+                <h3>${p.name}</h3>
+                <div class="rating">★ ${p.rating.toFixed(1)}<span>리뷰 ${p.reviews}개</span></div>
+              </div>
+              <div class="meta-row">
+                <span class="price">${p.price}</span>
+                <span class="pill">${theme || "카테고리 자유"}</span>
+              </div>
+              <div class="meta-grid">
+                <div><span class="label">언어</span>${p.languages.join(", ")}</div>
+                <div class="icon-actions">
+                  <a class="icon-btn detail-link" data-id="${p.id}" href="profile.html?id=${p.id}" aria-label="프로필 상세보기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="11" cy="11" r="7"></circle>
+                      <path d="M21 21l-4.35-4.35"></path>
+                    </svg>
+                    상세 보기
+                  </a>
+                  <button class="icon-btn primary" type="button" aria-label="예약하기">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                      <path d="M16 2v4"></path>
+                      <path d="M8 2v4"></path>
+                      <path d="M3 10h18"></path>
+                    </svg>
+                    예약하기
+                  </button>
+                </div>
+                <div><span class="label">차량</span>${p.car ? "있음" : "없음"}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      bindDetailLinks(list, key, theme);
+    }
+
+    function bindDetailLinks(list, key, theme){
+      const links = document.querySelectorAll(".detail-link");
+      links.forEach(link => {
+        link.addEventListener("click", () => {
+          const id = Number(link.dataset.id);
+          const profile = list.find(p => p.id === id);
+          if (profile) {
+            sessionStorage.setItem("tourring_profile", JSON.stringify(profile));
+          }
+          sessionStorage.setItem("tourring_profile_context", JSON.stringify({
+            serviceKey: key,
+            serviceLabel: labelForKey(key),
+            theme: theme || "전체"
+          }));
+        });
+      });
+    }
+
+    function cacheProfiles(){
+      sessionStorage.setItem("tourring_profiles_catalog", JSON.stringify(PROFILES));
+    }
+
+    function init(){
+      const raw = sessionStorage.getItem("tourring_search");
+      let payload = {};
+      try{ payload = raw ? JSON.parse(raw) : {}; }catch{ payload = {}; }
+
+      const key = keyFromService(payload.service);
+      const themeRaw = payload.theme && payload.theme !== "null" ? String(payload.theme).trim() : "";
+      const theme = categoryList(key).includes(themeRaw) ? themeRaw : "";
+
+      cacheProfiles();
+      renderSummary(payload, key, theme);
+
+      const list = PROFILES.filter(p => {
+        if (key !== "all" && p.type !== key) return false;
+        if (!theme) return true;
+        return p.categories.includes(theme);
+      });
+
+      renderResults(list, key, theme);
+
+      const summaryLine = document.getElementById("summaryLine");
+      summaryLine.textContent = `${labelForKey(key)} · 카테고리: ${theme || "전체"}`;
+    }
+
+    init();
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+

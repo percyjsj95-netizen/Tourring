@@ -1,0 +1,399 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tourring | 로그인</title>
+
+  <style>
+    :root{
+      /* front.html과 동일한 파란 계열 톤 */
+      --bg:#F5FBFE;
+      --card:#ffffff;
+      --text:#0A2540;
+      --muted:#5E7A8A;
+      --line:#D6EAF5;
+      --line2:#E1F3FB;
+      --accent:#3DA5D9;
+      --accent2:#083D77;
+      --danger:#C81E1E;
+      --shadow: 0 12px 30px rgba(8,61,119,.12);
+      --radius: 8px;
+      --focus: 0 0 0 3px rgba(61,165,217,.18);
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, "Noto Sans KR", Segoe UI, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    a{color:inherit}
+
+    .wrap{
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 28px 16px 60px;
+    }
+
+    .header{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-bottom: 18px;
+      position:relative;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      font-weight:1000;
+      letter-spacing:-0.3px;
+      cursor:pointer;
+      user-select:none;
+    }
+    .mark{
+      width:28px;height:28px;
+      border-radius:7px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      display:grid;place-items:center;
+      color:#fff;
+      font-weight:1000;
+      font-size:14px;
+    }
+    .top-actions{
+      position:absolute;
+      right:0;
+      display:flex;
+      gap:8px;
+      align-items:center;
+    }
+    .top-actions a{
+      font-size:12px;
+      color: var(--muted);
+      text-decoration:none;
+      padding:6px 8px;
+      border-radius:999px;
+    }
+    .top-actions a:hover{background:#eef0f2}
+
+    .card{
+      background: var(--card);
+      border: 1px solid var(--line2);
+      border-radius: 12px;
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card-head{
+      padding: 18px 18px 12px;
+      border-bottom: 1px solid var(--line2);
+    }
+    .card-head h1{
+      margin:0;
+      font-size:18px;
+      font-weight:1000;
+      letter-spacing:-.2px;
+    }
+    .card-head p{
+      margin:8px 0 0;
+      font-size:12px;
+      color: var(--muted);
+      line-height:1.5;
+    }
+
+    .section{
+      padding: 18px;
+    }
+
+    .row{
+      display:grid;
+      grid-template-columns: 110px 1fr;
+      gap: 12px;
+      align-items:center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--line2);
+    }
+    .row:last-child{border-bottom:0}
+    .label{
+      font-size:13px;
+      color:#222;
+      font-weight:900;
+    }
+    .field{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      min-height: 38px;
+    }
+    .input{
+      width:100%;
+      height: 38px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background:#fff;
+      padding: 0 10px;
+      font-size: 13px;
+      outline:none;
+      color: var(--text);
+    }
+    select.input{cursor:pointer}
+    .input:focus{
+      border-color: var(--accent);
+      box-shadow: var(--focus);
+    }
+    .btn{
+      height: 38px;
+      border: 1px solid var(--line);
+      background:#fff;
+      border-radius: var(--radius);
+      padding: 0 12px;
+      cursor:pointer;
+      font-weight:1000;
+      font-size: 12px;
+      white-space:nowrap;
+    }
+    .btn:hover{background:#f6f7f8}
+    .btn.accent{
+      border-color: var(--accent);
+      background: var(--accent);
+      color:#fff;
+    }
+    .btn.accent:hover{background: var(--accent2)}
+
+    .helper{
+      margin-top: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+    .msg{
+      margin-top: 6px;
+      font-size: 11px;
+      font-weight:900;
+      display:none;
+    }
+    .msg.error{color: var(--danger)}
+
+    .option-row{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding-top: 10px;
+      font-size: 12px;
+      color:#222;
+      font-weight:900;
+    }
+    .option-row label{
+      display:flex; gap:6px; align-items:center;
+      cursor:pointer;
+    }
+    .option-row a{
+      color: var(--muted);
+      text-decoration:none;
+      font-weight:800;
+    }
+    .option-row a:hover{color: var(--text)}
+
+    .footer{
+      padding: 16px 18px 18px;
+      border-top: 1px solid var(--line2);
+      background:#fff;
+    }
+    .submit{
+      width:100%;
+      height: 44px;
+      border:0;
+      border-radius: 10px;
+      background: var(--accent);
+      color:#fff;
+      font-weight:1000;
+      cursor:pointer;
+      font-size: 14px;
+    }
+    .submit:hover{background: var(--accent2)}
+
+    .footnote{
+      margin-top: 10px;
+      text-align:center;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight:800;
+    }
+
+    @media (max-width:520px){
+      .row{grid-template-columns: 1fr; gap: 6px;}
+      .label{font-size:12px; color:#333}
+      .top-actions{display:none}
+    }
+      .logo-mark img, .mark img, .brand-mark img{
+      width:100%;
+      height:100%;
+      display:block;
+      object-fit:contain;
+      border-radius: inherit;
+    }
+    .logo-mark, .mark, .brand-mark{
+      background: none;
+    }</style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand" onclick="location.href='front.html'">
+        <div class="mark"><img src="assets/tourring-logo.png" alt="Tourring logo" /></div>
+        Tourring
+      </div>
+      <div class="top-actions">
+        <a href="front.html">홈</a>
+        <a href="login.html">회원가입</a>
+        <div class='lang-slot' data-lang-slot></div>
+      </div>
+    </header>
+
+    <div class="card">
+      <div class="card-head">
+        <h1>로그인</h1>
+        <p>아이디와 비밀번호를 입력해 주세요.</p>
+      </div>
+
+      <div class="section">
+        <div class="row">
+          <div class="label">아이디/이메일</div>
+          <div>
+            <div class="field">
+              <input class="input" id="loginId" placeholder="아이디 또는 이메일" autocomplete="username" />
+            </div>
+            <div class="msg error" id="idErr">아이디/이메일을 입력해 주세요.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">비밀번호</div>
+          <div>
+            <div class="field">
+              <input class="input" id="loginPw" type="password" placeholder="비밀번호" autocomplete="current-password" />
+              <button class="btn" id="togglePw" type="button">보기</button>
+            </div>
+            <div class="msg error" id="pwErr">비밀번호를 입력해 주세요.</div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="label">역할</div>
+          <div>
+            <div class="field">
+              <select class="input" id="loginRole" aria-label="역할 선택">
+                <option value="">선택</option>
+                <option value="guide">가이드</option>
+                <option value="helper">로컬 헬퍼</option>
+                <option value="traveler">여행자</option>
+              </select>
+            </div>
+            <div class="msg error" id="roleErr">가이드/로컬 헬퍼/여행자만 로그인할 수 있습니다.</div>
+          </div>
+        </div>
+
+        <div class="option-row">
+          <label><input id="rememberMe" type="checkbox" /> 로그인 유지</label>
+          <div>
+            <a href="#" id="findId">아이디 찾기</a>
+            ·
+            <a href="#" id="findPw">비밀번호 찾기</a>
+          </div>
+        </div>
+
+        <div class="helper">
+          가이드/로컬 헬퍼/여행자 로그인(데모) 화면입니다. 실제 로그인은 서버 연동이 필요합니다.
+        </div>
+      </div>
+
+      <div class="footer">
+        <button class="submit" id="submitBtn">로그인</button>
+        <div class="footnote">
+          계정이 없으신가요? <a href="login.html" style="color:var(--accent2);font-weight:1000;text-decoration:underline;">회원가입</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const idEl = $("loginId");
+    const pwEl = $("loginPw");
+    const idErr = $("idErr");
+    const pwErr = $("pwErr");
+    const togglePw = $("togglePw");
+    const roleEl = $("loginRole");
+    const roleErr = $("roleErr");
+
+    togglePw.addEventListener("click", () => {
+      const isPw = pwEl.type === "password";
+      pwEl.type = isPw ? "text" : "password";
+      togglePw.textContent = isPw ? "숨김" : "보기";
+    });
+
+    function validate(){
+      let ok = true;
+      idErr.style.display = "none";
+      pwErr.style.display = "none";
+      roleErr.style.display = "none";
+
+      if (!idEl.value.trim()){
+        idErr.style.display = "block";
+        ok = false;
+      }
+      if (!pwEl.value.trim()){
+        pwErr.style.display = "block";
+        ok = false;
+      }
+      if (!roleEl.value || !["guide","helper","traveler"].includes(roleEl.value)){
+        roleErr.style.display = "block";
+        ok = false;
+      }
+      return ok;
+    }
+
+    $("submitBtn").addEventListener("click", () => {
+      if (!validate()) return;
+
+      const roleKey = roleEl.value;
+      const roleLabel = roleKey === "helper"
+        ? "로컬 헬퍼"
+        : roleKey === "traveler"
+          ? "여행자"
+          : "가이드";
+      const payload = {
+        id: idEl.value.trim(),
+        role: roleLabel,
+        remember: $("rememberMe").checked
+      };
+      localStorage.setItem("tourring_role", roleKey);
+      localStorage.setItem("tourring_role_label", roleLabel);
+      localStorage.setItem("tourring_user", payload.id);
+      localStorage.setItem("tourring_login_at", new Date().toISOString());
+
+      if (roleKey === "traveler") {
+        location.href = "front.html";
+        return;
+      }
+
+      alert("로그인(데모) 완료!\n\n" + JSON.stringify(payload, null, 2));
+      location.href = "staff_home.html";
+    });
+
+    ["input","change"].forEach(evt => {
+      idEl.addEventListener(evt, () => idErr.style.display = "none");
+      pwEl.addEventListener(evt, () => pwErr.style.display = "none");
+      roleEl.addEventListener(evt, () => roleErr.style.display = "none");
+    });
+  </script>
+  <script src='lang.js'></script>
+</body>
+</html>
+
+
+
+
